@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-rgb: 247 245 240;
+  --band-rgb: 237 232 225;
+  --ink-rgb: 15 42 34;
+  --emerald-900-rgb: 36 58 49;
+  --emerald-700-rgb: 46 74 63;
+  --emerald-500-rgb: 30 127 92;
+  --gold-rgb: 184 151 90;
+  --copper-rgb: 160 105 58;
+  --tan-rgb: 230 218 199;
+  --sage-rgb: 232 236 229;
+  --muted-rgb: 107 122 115;
+
+  --bg: rgb(var(--bg-rgb));
+  --band: rgb(var(--band-rgb));
+  --ink: rgb(var(--ink-rgb));
+  --emerald-900: rgb(var(--emerald-900-rgb));
+  --emerald-700: rgb(var(--emerald-700-rgb));
+  --emerald-500: rgb(var(--emerald-500-rgb));
+  --accent-gold: rgb(var(--gold-rgb));
+  --copper: rgb(var(--copper-rgb));
+  --tan: rgb(var(--tan-rgb));
+  --sage: rgb(var(--sage-rgb));
+  --muted: rgb(var(--muted-rgb));
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald-700);
+  outline-offset: 3px;
+}
+
+dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  width: min(42rem, calc(100% - 1.5rem));
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 86%, transparent);
+}
+
+[data-scene] {
+  pointer-events: none;
+}
+
+[data-scene]:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.animate-step {
+  animation: step-in 0.35s ease;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step {
+    animation: none;
+  }
+}

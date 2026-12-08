@@ -1,0 +1,1 @@
+# SPA fallback is functions/[[path]].ts. A /* -> /index.html rule is rejected by this Wrangler as a loop.

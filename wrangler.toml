@@ -1,0 +1,16 @@
+name = "harish-art-store"
+# shortcut: this Wrangler's workerd only accepts dates through 2026-05-03
+compatibility_date = "2026-05-01"
+pages_build_output_dir = "dist"
+
+[vars]
+LEAD_EMAIL = "Hr.kumar231996@gmail.com"
+
+# Live image edits. Create the namespace and bucket in Cloudflare, then replace these ids.
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "media-local"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "harish-images"

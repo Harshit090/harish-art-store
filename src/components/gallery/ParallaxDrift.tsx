@@ -1,0 +1,60 @@
+import { useLayoutEffect, useRef } from "react"
+import { Link } from "react-router-dom"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import type { GalleryItem } from "../../data/types.ts"
+import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
+import { Placeholder } from "../ui/Placeholder.tsx"
+
+gsap.registerPlugin(ScrollTrigger)
+
+export function ParallaxDrift({
+  items,
+  speed = 1,
+  variant = "default",
+  onSelect,
+}: {
+  items: GalleryItem[]
+  speed?: number
+  variant?: "default" | "loose"
+  onSelect?: (id: string) => void
+}) {
+  const reduced = useReducedMotion()
+  const root = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    if (reduced) return
+    const el = root.current
+    if (!el) return
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((node) => {
+        gsap.to(node, {
+          y: () => Number(node.dataset.speed || 1) * 70,
+          ease: "none",
+          scrollTrigger: { trigger: node, start: "top bottom", end: "bottom top", scrub: true },
+        })
+      })
+    }, el)
+    return () => ctx.revert()
+  }, [reduced, items, speed])
+
+  return (
+    <div ref={root} className={`mx-auto grid max-w-6xl px-5 md:grid-cols-2 ${variant === "loose" ? "gap-16" : "gap-8"}`}>
+      {items.map((item, index) => (
+        <article key={item.id} className={index % 3 === 0 ? "md:col-span-2" : ""}>
+          <button type="button" className="block w-full text-left" onClick={() => onSelect?.(item.id)}>
+            <div data-parallax data-speed={String(((index % 3) + 1) * speed)} className="py-6">
+              <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className={index % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/5]"} />
+            </div>
+          </button>
+          <h2 className="font-serif text-3xl">{item.title}</h2>
+          {item.href ? (
+            <Link to={item.href} className="text-sm text-emerald-700 underline underline-offset-4">
+              View
+            </Link>
+          ) : null}
+        </article>
+      ))}
+    </div>
+  )
+}

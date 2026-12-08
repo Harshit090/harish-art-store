@@ -1,0 +1,16 @@
+---
+description: Harish Art Store conventions
+alwaysApply: true
+---
+
+- React function components and hooks only, TypeScript strict. No `any` unless commented.
+- Routing through React Router with all routes in `src/routes.tsx`. Page-level code lives in `src/pages`, reusable pieces in `src/components`.
+- Clean up every GSAP/ScrollTrigger/Lenis instance in `useEffect` cleanup (use `gsap.context()`), so animations do not leak when routes change.
+- Lazy-load heavy routes and gallery components with `React.lazy`.
+- Everything server-side runs on the Cloudflare Workers runtime. Do not import Node-only modules in `/functions`.
+- Never commit secrets. Read them from `env` in Functions.
+- Colours, fonts, and spacing only through design tokens.
+- Each gallery effect is an isolated, reusable component. Respect `prefers-reduced-motion`.
+- All product and artwork content lives in `/src/data`, not hardcoded in components.
+- Keep components small and typed. Add brief comments only where logic is non-obvious.
+- After each phase, run the build and fix errors before continuing.
