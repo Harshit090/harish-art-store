@@ -1,1 +1,1 @@
-export const ownerEmail: string
+export declare const ownerEmail: string
