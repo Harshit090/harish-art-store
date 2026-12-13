@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 
 const links = [
+  { href: "/shop", label: "Shop" },
   { href: "/#gifts", label: "Our gifts" },
   { href: "/#occasions", label: "Occasions" },
   { href: "/#contact", label: "Get in touch" },
@@ -39,7 +40,7 @@ export function Header() {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-nav" className="flex flex-col gap-4 border-t border-ink/10 px-5 py-4 md:hidden" aria-label="Primary">
+        <nav id="mobile-nav" className="page-enter flex flex-col gap-4 border-t border-ink/10 px-5 py-4 md:hidden" aria-label="Primary">
           {links.map((link) => (
             <Link key={link.href} to={link.href} className="text-lg">
               {link.label}

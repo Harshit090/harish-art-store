@@ -13,7 +13,7 @@ const fields = [
   ["pincode", "PIN code", "postal-code"],
 ] as const
 
-export function CheckoutButton({ product, variantId }: { product: CatalogProduct; variantId?: string }) {
+export function CheckoutButton({ product, variantId, quantity = 1 }: { product: CatalogProduct; variantId?: string; quantity?: number }) {
   const navigate = useNavigate()
   const { load } = useRazorpay()
   const [address, setAddress] = useState({ name: "", phone: "", line1: "", city: "", pincode: "" })
@@ -47,7 +47,7 @@ export function CheckoutButton({ product, variantId }: { product: CatalogProduct
         body: JSON.stringify({
           productId: product.id,
           variantId,
-          quantity: 1,
+          quantity,
           address: { ...address, phone: normalizeIndianMobile(address.phone) },
         }),
       })

@@ -8,7 +8,7 @@
     "build": "tsc -b && tsc -p tsconfig.functions.json && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --test src/lib/validation.test.js src/lib/lead.test.js src/lib/media.test.js src/lib/catalog.test.js functions/lib/sign.test.js functions/lib/order.test.js functions/lib/admin.test.js",
+    "test": "node --test src/lib/validation.test.js src/lib/lead.test.js src/lib/media.test.js src/lib/catalog.test.js src/lib/catalog-motion.test.js functions/lib/sign.test.js functions/lib/order.test.js functions/lib/admin.test.js",
     "pages": "wrangler pages dev dist"
   },
   "dependencies": {

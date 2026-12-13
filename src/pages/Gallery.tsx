@@ -29,12 +29,12 @@ export default function Gallery() {
       <PageHeader eyebrow="The studio" title="Gallery" body="Tap a picture to open it. Photographs are set from Studio images." />
       <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-5 pb-10">
         {categories.map((item) => (
-          <button key={item} type="button" aria-pressed={category === item} className={`px-4 py-2 ${category === item ? "bg-emerald-700 text-bg" : "bg-band"}`} onClick={() => setCategory(item)}>
+          <button key={item} type="button" aria-pressed={category === item} className={`rounded-lg px-4 py-2 ${category === item ? "bg-emerald-700 text-bg" : "bg-band"}`} onClick={() => setCategory(item)}>
             {item}
           </button>
         ))}
       </div>
-      <div className="grid gap-16 pb-20">
+      <div key={category} className="page-enter flex flex-col gap-16 pb-20">
         <ParallaxDrift items={items} onSelect={(id) => open(id)} />
         <RevealMask items={items} variant="loose" onSelect={(id) => open(id)} />
       </div>

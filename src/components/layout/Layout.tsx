@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { Outlet, useLocation } from "react-router-dom"
 import { SiteCatalog } from "../site-catalog.tsx"
 import { SiteImages } from "../site-images.tsx"
@@ -10,14 +10,24 @@ import { WhatsAppButton } from "./WhatsAppButton.tsx"
 export function Layout() {
   useLenis()
   const { pathname, hash } = useLocation()
+  const path = useRef<string | null>(null)
 
   useEffect(() => {
+    const samePage = path.current === pathname
+    path.current = pathname
     let frame = 0
     let tries = 0
     const go = () => {
-      const ready = !hash || (/^#[A-Za-z][\w-]*$/.test(hash) && document.querySelector(hash))
+      const node = hash && /^#[A-Za-z][\w-]*$/.test(hash) ? document.querySelector(hash) : null
+      const ready = !hash || node
       if (ready || tries > 40) {
         scrollPage(hash || 0)
+        if (samePage && node instanceof HTMLElement && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          node.classList.remove("section-arrive")
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => node.classList.add("section-arrive"))
+          })
+        }
         return
       }
       tries += 1
@@ -38,7 +48,9 @@ export function Layout() {
       </a>
       <Header />
       <main id="content" tabIndex={-1}>
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <WhatsAppButton />

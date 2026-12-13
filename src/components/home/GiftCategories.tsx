@@ -14,7 +14,7 @@ export function GiftCategories() {
               <p className="font-serif text-3xl text-copper">{band.n}</p>
               <div>
                 <h3 className="font-serif text-3xl">{band.title}</h3>
-                <p className="mt-3 max-w-sm md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-300 md:group-hover:max-h-24 md:group-hover:opacity-100 md:group-focus-visible:max-h-24 md:group-focus-visible:opacity-100">
+                <p className="mt-3 max-w-sm md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-[700ms] md:ease-[cubic-bezier(0.5,0,0,1)] md:group-hover:max-h-24 md:group-hover:opacity-100 md:group-focus-visible:max-h-24 md:group-focus-visible:opacity-100">
                   {band.body}
                 </p>
               </div>

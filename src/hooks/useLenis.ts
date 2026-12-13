@@ -16,7 +16,7 @@ function section(target: string) {
 export function scrollPage(target: number | string) {
   if (typeof target === "string" && !section(target)) return
   if (current) {
-    current.scrollTo(target, { immediate: true })
+    current.scrollTo(target, { immediate: true, offset: typeof target === "string" ? -64 : 0 })
     return
   }
   if (typeof target === "number") window.scrollTo(0, target)

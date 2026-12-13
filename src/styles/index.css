@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --ease: cubic-bezier(0.5, 0, 0, 1);
+  --move: 700ms;
   --bg-rgb: 247 245 240;
   --band-rgb: 237 232 225;
   --ink-rgb: 15 42 34;
@@ -40,16 +42,25 @@ body {
   outline-offset: 3px;
 }
 
+a,
+button {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--move);
+  transition-timing-function: var(--ease);
+}
+
 dialog {
   border: 0;
   padding: 0;
   background: transparent;
   max-width: none;
   width: min(42rem, calc(100% - 1.5rem));
+  animation: page-enter var(--move) var(--ease);
 }
 
 dialog::backdrop {
   background: color-mix(in srgb, var(--ink) 86%, transparent);
+  animation: fade-in var(--move) var(--ease);
 }
 
 [data-scene] {
@@ -61,14 +72,51 @@ dialog::backdrop {
   pointer-events: auto;
 }
 
+.page-enter,
 .animate-step {
-  animation: step-in 0.35s ease;
+  animation: page-enter var(--move) var(--ease);
 }
 
-@keyframes step-in {
+.fade-enter {
+  animation: fade-in var(--move) var(--ease);
+}
+
+.section-arrive {
+  animation: section-arrive 1100ms var(--ease);
+}
+
+.ease-move {
+  transition: transform var(--move) var(--ease);
+}
+
+.ease-bar {
+  transition: width var(--move) var(--ease);
+}
+
+@keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes section-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -77,7 +125,22 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-step {
+  a,
+  button {
+    transition: none;
+  }
+
+  .page-enter,
+  .animate-step,
+  .fade-enter,
+  .section-arrive,
+  dialog,
+  dialog::backdrop {
     animation: none;
+  }
+
+  .ease-move,
+  .ease-bar {
+    transition: none;
   }
 }

@@ -51,7 +51,7 @@ function saveProductManifest(manifest: Record<string, Meta>) {
 }
 
 function loadCatalog(): { updatedAt: number; products: CatalogProduct[] } {
-  if (!existsSync(catalogPath)) return { updatedAt: 0, products: [] }
+  if (!existsSync(catalogPath)) return { updatedAt: 0, products: seedNotebook() }
   try {
     const data = JSON.parse(readFileSync(catalogPath, "utf8")) as { updatedAt?: number; products?: unknown[] }
     const parsed = parseCatalog(data)

@@ -13,7 +13,7 @@ const HEADER = 64
 function SceneBody({ scene }: { scene: Scene }) {
   return (
     <>
-      <div className="flex flex-col justify-end p-5 md:p-10">
+      <div className="relative z-10 flex flex-col justify-end p-5 md:p-10">
         <p className="text-xs uppercase tracking-[0.22em] text-copper">{scene.eyebrow}</p>
         <h2 className="mt-3 font-serif text-4xl leading-tight text-ink md:text-6xl">{scene.title}</h2>
         <p className="mt-4 max-w-md text-lg text-ink">{scene.body}</p>
@@ -64,9 +64,10 @@ export function ScrollStory({ scenes, label }: { scenes: Scene[]; label: string 
         })
         scenes.forEach((scene, index) => {
           if (index === 0) return
-          const at = index - 1
-          timeline.to(visuals[index], { opacity: 1, scale: scene.finale ? 0.9 : 1, y: 0, pointerEvents: "auto", duration: 1 }, at)
-          timeline.to(visuals[index - 1], { opacity: 0, scale: 1.08, y: -12, pointerEvents: "none", duration: 1 }, at)
+          const at = index - 1 + 0.72
+          timeline.to(visuals[index], { opacity: 1, scale: 1, y: 0, pointerEvents: "auto", duration: 0.28 }, at)
+          timeline.to(visuals[index - 1], { opacity: 0, y: 0, pointerEvents: "none", duration: 0.28 }, at)
+          if (scene.finale) timeline.set(visuals[index], { scale: 0.96 }, at + 0.28)
         })
       }
       mm.add("(max-width: 767px)", () => build(0.7))

@@ -44,7 +44,7 @@ export function Lightbox({
       {item ? (
         <div className="grid gap-4 bg-emerald-900 p-4 md:p-8">
           <div className={`overflow-auto ${zoom ? "max-h-[70svh]" : ""}`}>
-            <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className={`aspect-[16/9] ${zoom ? "scale-125" : ""}`} />
+            <Placeholder key={item.id} slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className={`fade-enter ease-move aspect-[16/9] ${zoom ? "scale-125" : ""}`} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-serif text-3xl">{item.title}</h2>

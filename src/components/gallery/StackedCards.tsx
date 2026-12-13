@@ -29,8 +29,7 @@ export function StackedCards({
       cards.forEach((card, index) => {
         if (index === cards.length - 1) return
         gsap.to(card, {
-          scale: 1 - 0.06 * speed,
-          opacity: 0.55,
+          scale: 1 - 0.04 * speed,
           scrollTrigger: { trigger: card, start: "top 6rem", end: "bottom 6rem", scrub: true },
         })
       })
@@ -43,8 +42,8 @@ export function StackedCards({
       {items.map((item) => {
         const body = (
           <>
+            <h2 className="relative z-10 mb-3 font-serif text-3xl">{item.title}</h2>
             <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[4/5]" />
-            <h2 className="mt-3 font-serif text-3xl">{item.title}</h2>
           </>
         )
         const className = reduced ? "mb-8 block" : "sticky top-24 mb-8 block bg-bg"

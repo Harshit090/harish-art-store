@@ -174,7 +174,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
         Step {step} of 3
       </p>
       <div className="mt-3 h-px bg-current/20">
-        <span className="block h-px bg-copper" style={{ width: `${(step / 3) * 100}%` }} />
+        <span className="ease-bar block h-px origin-left bg-copper" style={{ width: `${(step / 3) * 100}%` }} />
       </div>
       <div key={step} className="animate-step mt-8">
         {step === 1 ? (

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useLocation, useParams } from "react-router-dom"
 import { site } from "../data/site.ts"
 import { interestLabel, isEnquiryOccasion } from "../lib/enquiry.ts"
 import { useSiteCatalog } from "../components/site-catalog.tsx"
@@ -10,9 +10,12 @@ import { Seo } from "../components/ui/Seo.tsx"
 
 export default function Product() {
   const { id = "" } = useParams()
+  const location = useLocation()
+  const handed = location.state as { variant?: string; quantity?: number } | null
   const { productById, loading } = useSiteCatalog()
   const product = productById(id)
-  const [variant, setVariant] = useState("")
+  const [variant, setVariant] = useState(handed?.variant ?? "")
+  const quantity = handed?.quantity && handed.quantity > 0 ? handed.quantity : 1
   const [open, setOpen] = useState(false)
   const [hint, setHint] = useState("")
   if (loading) {
@@ -71,7 +74,7 @@ export default function Product() {
             </div>
           ) : null}
           {product.purchaseMode === "razorpay" ? (
-            <CheckoutButton product={product} variantId={product.variants?.find((item) => item.label === variant)?.id} />
+            <CheckoutButton product={product} quantity={quantity} variantId={product.variants?.find((item) => item.label === variant)?.id} />
           ) : (
             <div className="mt-8">
               {hint ? <p className="mb-3 text-sm">{hint}</p> : null}

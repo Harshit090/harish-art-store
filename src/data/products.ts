@@ -1,13 +1,13 @@
 import type { CategoryId, GalleryItem, OccasionId, Product, Variant } from "./types.ts"
 
-export const categories: { id: CategoryId; label: string }[] = [
-  { id: "frames", label: "Photo frames" },
-  { id: "wall-art", label: "Wall art" },
-  { id: "drinkware", label: "Drinkware" },
-  { id: "apparel", label: "Apparel" },
-  { id: "desk", label: "Desk and stationery" },
-  { id: "gifting", label: "Gifting" },
-  { id: "digital", label: "Digital" },
+export const categories: { id: CategoryId; label: string; blurb: string }[] = [
+  { id: "frames", label: "Photo frames", blurb: "Wood, acrylic, and lit frames. The photograph is the piece. Finish and size are chosen with the studio." },
+  { id: "wall-art", label: "Wall art", blurb: "Prints for a wall. One image, scaled for the room, with or without a frame." },
+  { id: "drinkware", label: "Drinkware", blurb: "Mugs and bottles with a name or a photograph." },
+  { id: "apparel", label: "Apparel", blurb: "Painted and printed clothing. Size is chosen on the piece, after you open it." },
+  { id: "desk", label: "Desk and stationery", blurb: "Clocks, pads, and books for a desk." },
+  { id: "gifting", label: "Gifting", blurb: "Hampers, boxes, and small charms. Price stays on the piece you open." },
+  { id: "digital", label: "Digital", blurb: "Files rather than parcels. Phone and desktop are chosen on the piece." },
 ]
 
 const tones = ["tan", "sage", "band", "green"] as const
