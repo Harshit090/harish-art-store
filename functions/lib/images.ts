@@ -3,15 +3,14 @@ import { imageError, publicUrls } from "../../src/lib/media.js"
 import type { Env } from "../env.ts"
 import { activePassword, isAdmin, loadAuth } from "./admin.js"
 import { json } from "./http.ts"
+import { imageStorageReady } from "./storage.ts"
 
 const allowed: readonly string[] = imageSlots.map((slot) => slot.id)
 
-type Meta = { type: string; updated: number }
+const imageUploadOff =
+  "Section photo uploads need R2 in Cloudflare. The rest of the site still works; placeholders show until R2 is on."
 
-function store(env: Env) {
-  if (!env.MEDIA || !env.IMAGES) return null
-  return { media: env.MEDIA, images: env.IMAGES }
-}
+type Meta = { type: string; updated: number }
 
 async function manifest(env: Env): Promise<Record<string, Meta>> {
   const raw = await env.MEDIA?.get("manifest")
@@ -58,8 +57,10 @@ async function requireAdmin(request: Request, env: Env) {
 export async function saveImage(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Image storage is not connected yet." }, 503)
+  if (!imageStorageReady(env)) return json({ error: imageUploadOff }, 503)
+  const media = env.MEDIA
+  const images = env.IMAGES
+  if (!media || !images) return json({ error: imageUploadOff }, 503)
   const slot = new URL(request.url).searchParams.get("slot") ?? ""
   const type = request.headers.get("content-type")?.split(";")[0] ?? ""
   const length = Number(request.headers.get("content-length") ?? 0)
@@ -67,23 +68,25 @@ export async function saveImage(request: Request, env: Env) {
   const bytes = await request.arrayBuffer()
   const error = imageError(slot, type, bytes.byteLength, allowed)
   if (error) return json({ error }, 400)
-  await bucket.images.put(slot, bytes, { httpMetadata: { contentType: type } })
+  await images.put(slot, bytes, { httpMetadata: { contentType: type } })
   const next = await manifest(env)
   next[slot] = { type, updated: Date.now() }
-  await bucket.media.put("manifest", JSON.stringify(next))
+  await media.put("manifest", JSON.stringify(next))
   return json({ ok: true })
 }
 
 export async function clearImage(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Image storage is not connected yet." }, 503)
+  if (!imageStorageReady(env)) return json({ error: imageUploadOff }, 503)
+  const media = env.MEDIA
+  const images = env.IMAGES
+  if (!media || !images) return json({ error: imageUploadOff }, 503)
   const slot = new URL(request.url).searchParams.get("slot") ?? ""
   if (!allowed.includes(slot)) return json({ error: "That section is not on the page." }, 400)
   const next = await manifest(env)
   delete next[slot]
-  await bucket.media.put("manifest", JSON.stringify(next))
-  await bucket.images.delete(slot)
+  await media.put("manifest", JSON.stringify(next))
+  await images.delete(slot)
   return json({ ok: true })
 }

@@ -5,17 +5,15 @@ import type { Env } from "../env.ts"
 import { activePassword, isAdmin, loadAuth } from "./admin.js"
 import { imageError } from "../../src/lib/media.js"
 import { json } from "./http.ts"
+import { catalogStorageReady, imageStorageReady } from "./storage.ts"
 
 const catalogKey = "catalog"
 const imageMetaKey = "product-manifest"
+const imageUploadOff =
+  "Photo uploads need R2 in Cloudflare. You can still edit the catalogue without photos until R2 is on."
 
 type ImageMeta = { type: string; updated: number }
 type Store = { products: CatalogProduct[]; updatedAt: number }
-
-function store(env: Env) {
-  if (!env.MEDIA || !env.IMAGES) return null
-  return { media: env.MEDIA, images: env.IMAGES }
-}
 
 async function imageManifest(env: Env): Promise<Record<string, ImageMeta>> {
   const raw = await env.MEDIA?.get(imageMetaKey)
@@ -54,6 +52,7 @@ export async function readStore(env: Env): Promise<Store> {
 }
 
 async function writeStore(env: Env, products: CatalogProduct[]) {
+  if (!catalogStorageReady(env)) return
   const manifest = await imageManifest(env)
   const merged = products.map((product) => {
     const meta = manifest[product.id]
@@ -123,8 +122,7 @@ async function requireAdmin(request: Request, env: Env) {
 export async function saveCatalog(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Catalog storage is not connected yet." }, 503)
+  if (!catalogStorageReady(env)) return json({ error: "Catalog storage is not connected yet." }, 503)
   const raw = await request.text()
   if (raw.length > 2_000_000) return json({ error: "Catalogue is too large." }, 400)
   let body: unknown
@@ -142,8 +140,7 @@ export async function saveCatalog(request: Request, env: Env) {
 export async function importNotebook(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Catalog storage is not connected yet." }, 503)
+  if (!catalogStorageReady(env)) return json({ error: "Catalog storage is not connected yet." }, 503)
   const force = new URL(request.url).searchParams.get("force") === "1"
   const current = await readStore(env)
   if (current.products.length && !force) {
@@ -158,8 +155,10 @@ const productIdsAllowed = async (env: Env) => (await readStore(env)).products.ma
 export async function saveProductImage(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Image storage is not connected yet." }, 503)
+  if (!imageStorageReady(env)) return json({ error: imageUploadOff }, 503)
+  const media = env.MEDIA
+  const images = env.IMAGES
+  if (!media || !images) return json({ error: imageUploadOff }, 503)
   const id = new URL(request.url).searchParams.get("id") ?? ""
   const allowed = await productIdsAllowed(env)
   const type = request.headers.get("content-type")?.split(";")[0] ?? ""
@@ -169,11 +168,11 @@ export async function saveProductImage(request: Request, env: Env) {
   const error = imageError(id, type, bytes.byteLength, allowed)
   if (error) return json({ error }, 400)
   const key = productObjectKey(id)
-  await bucket.images.put(key, bytes, { httpMetadata: { contentType: type } })
+  await images.put(key, bytes, { httpMetadata: { contentType: type } })
   const manifest = await imageManifest(env)
   const updated = Date.now()
   manifest[id] = { type, updated }
-  await bucket.media.put(imageMetaKey, JSON.stringify(manifest))
+  await media.put(imageMetaKey, JSON.stringify(manifest))
   const { products } = await readStore(env)
   await writeStore(
     env,
@@ -185,15 +184,17 @@ export async function saveProductImage(request: Request, env: Env) {
 export async function clearProductImage(request: Request, env: Env) {
   const denied = await requireAdmin(request, env)
   if (denied) return denied
-  const bucket = store(env)
-  if (!bucket) return json({ error: "Image storage is not connected yet." }, 503)
+  if (!imageStorageReady(env)) return json({ error: imageUploadOff }, 503)
+  const media = env.MEDIA
+  const images = env.IMAGES
+  if (!media || !images) return json({ error: imageUploadOff }, 503)
   const id = new URL(request.url).searchParams.get("id") ?? ""
   const allowed = await productIdsAllowed(env)
   if (!allowed.includes(id)) return json({ error: "Unknown product." }, 400)
   const manifest = await imageManifest(env)
   delete manifest[id]
-  await bucket.media.put(imageMetaKey, JSON.stringify(manifest))
-  await bucket.images.delete(productObjectKey(id))
+  await media.put(imageMetaKey, JSON.stringify(manifest))
+  await images.delete(productObjectKey(id))
   const { products } = await readStore(env)
   await writeStore(
     env,

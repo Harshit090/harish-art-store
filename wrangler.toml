@@ -9,7 +9,7 @@ LEAD_EMAIL = "Hr.kumar231996@gmail.com"
 # Live image edits. Create the namespace and bucket in Cloudflare, then replace these ids.
 [[kv_namespaces]]
 binding = "MEDIA"
-id = "media-local"
+id = "e97a40dfe7ca44319dd232c869f3cb3b"
 
 [[r2_buckets]]
 binding = "IMAGES"

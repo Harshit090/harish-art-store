@@ -29,34 +29,35 @@ Still in the project folder:
 
 ```bash
 npx wrangler kv namespace create MEDIA
+```
+
+The KV command prints an **id** like `a1b2c3d4...`. That id belongs in `wrangler.toml` (already set if you pulled latest).
+
+### A3b. Turn on R2 (one-time in the browser)
+
+R2 is **off** until you enable it:
+
+1. Cloudflare dashboard → **R2 object storage** (left menu, under Storage).
+2. Click **Purchase / Enable R2** (free tier includes a monthly allowance; you add a payment method but small studio use often stays within free limits).
+3. Complete the prompts.
+
+Then in the terminal:
+
+```bash
 npx wrangler r2 bucket create harish-images
 ```
 
-The KV command prints an **id** like `a1b2c3d4...`. **Copy that id.**
+You should see **Success** (not error `10042`).
 
-### A4. Put the KV id in the project
+*(Bucket name `harish-images` must match `wrangler.toml`.)*
 
-Open `wrangler.toml` and replace the line:
-
-```toml
-id = "media-local"
-```
-
-with:
-
-```toml
-id = "PASTE_YOUR_KV_ID_HERE"
-```
-
-Save the file, then commit and push:
+### A4. Commit the KV id if you changed `wrangler.toml`
 
 ```bash
 git add wrangler.toml
 git commit -m "Point wrangler at production KV namespace"
 git push origin main
 ```
-
-*(R2 bucket name `harish-images` should already match `wrangler.toml`.)*
 
 ---
 
@@ -103,14 +104,15 @@ git push origin main
 
 If deploy failed, open the failed job log — usually missing secrets (Part B) or not logged in / wrong KV id (Part A).
 
-### C3. Bind storage on the Pages project (if admin/shop APIs fail)
-
-Sometimes bindings must be confirmed in the dashboard:
+### C3. Bind storage on the Pages project
 
 1. **Workers & Pages** → **harish-art-store** → **Settings** → **Functions** → **Bindings**.
 2. Add **KV namespace** → variable name **`MEDIA`** → choose the namespace you created.
-3. Add **R2 bucket** → variable name **`IMAGES`** → bucket **harish-images**.
-4. **Save** → **Deployments** → **⋯** on latest → **Retry deployment** or push an empty commit.
+3. **Save** → retry the latest deployment.
+
+**Lite mode (no R2 / no card yet):** stop after step 2. The live site can run the shop and Studio **catalogue** (import, prices, publish). Photo uploads stay off until you add R2.
+
+**Full mode (when you are ready):** enable R2 in the dashboard, create bucket `harish-images`, add binding **R2 bucket** → variable name **`IMAGES`** → that bucket → save → redeploy.
 
 ---
 

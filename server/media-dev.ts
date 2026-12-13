@@ -191,7 +191,7 @@ export async function handleMedia(req: IncomingMessage, res: ServerResponse) {
   }
 
   if (path === "/api/admin/session" && req.method === "GET") {
-    send(res, 200, { ok: await isAdmin(req.headers.cookie, pass) })
+    send(res, 200, { ok: await isAdmin(req.headers.cookie, pass), catalogStorage: true, imageStorage: true })
     return true
   }
 

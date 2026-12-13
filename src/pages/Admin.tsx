@@ -9,7 +9,13 @@ const allowed = imageSlots.map((slot) => slot.id)
 
 async function read(res: Response) {
   try {
-    return (await res.json()) as { ok?: boolean; error?: string; mailed?: boolean }
+    return (await res.json()) as {
+      ok?: boolean
+      error?: string
+      mailed?: boolean
+      catalogStorage?: boolean
+      imageStorage?: boolean
+    }
   } catch {
     return {}
   }
@@ -150,6 +156,17 @@ export default function Admin() {
   const [note, setNote] = useState("")
   const [images, setImages] = useState<Record<string, string>>({})
   const [tab, setTab] = useState<"photos" | "products">("photos")
+  const [imageStorage, setImageStorage] = useState<boolean | null>(null)
+
+  function loadSession() {
+    fetch("/api/admin/session")
+      .then(read)
+      .then((data) => {
+        setAuthed(data.ok === true)
+        if (typeof data.imageStorage === "boolean") setImageStorage(data.imageStorage)
+      })
+      .catch(() => setAuthed(false))
+  }
 
   function loadImages() {
     fetch("/api/media")
@@ -166,10 +183,7 @@ export default function Admin() {
   }
 
   useEffect(() => {
-    fetch("/api/admin/session")
-      .then(read)
-      .then((data) => setAuthed(data.ok === true))
-      .catch(() => setAuthed(false))
+    loadSession()
     loadImages()
   }, [])
 
@@ -188,6 +202,7 @@ export default function Admin() {
     }
     setPassword("")
     setAuthed(true)
+    loadSession()
   }
 
   async function sendLink() {
@@ -298,6 +313,11 @@ export default function Admin() {
               Sign out
             </button>
           </div>
+          {imageStorage === false ? (
+            <p className="mt-6 max-w-xl border border-ink/15 bg-band/40 px-4 py-3 text-sm text-muted">
+              Lite mode: photo uploads need R2 in Cloudflare (you can skip that for now). You can still sign in, import the product list, edit names and prices, and publish the shop.
+            </p>
+          ) : null}
           {tab === "photos" ? (
             <>
               <p className="mt-6 max-w-xl text-muted">Replace the coloured blocks on the home page and in the gallery. An empty slot keeps its placeholder.</p>
