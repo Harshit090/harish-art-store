@@ -18,7 +18,7 @@ export function GiftCategories() {
                   {band.body}
                 </p>
               </div>
-              <Placeholder slot={band.slot} label={band.title} tone={band.tone} className="aspect-[16/9]" />
+              <Placeholder slot={band.slot} label={band.title} tone={band.tone} className="aspect-[16/9] rounded-[1.5rem]" />
             </Link>
           ))}
         </div>

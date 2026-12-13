@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom"
 import { occasionBySlug } from "../data/occasions.ts"
-import { asGalleryItem, productsForOccasion } from "../data/products.ts"
+import { asGalleryItem, productsForOccasion } from "../lib/catalog-helpers.ts"
+import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { StackedCards } from "../components/gallery/StackedCards.tsx"
 import { ProductCard } from "../components/shop/ProductCard.tsx"
 import { PageHeader } from "../components/ui/PageHeader.tsx"
@@ -8,6 +9,7 @@ import { Seo } from "../components/ui/Seo.tsx"
 
 export default function Occasion() {
   const { slug = "" } = useParams()
+  const { products } = useSiteCatalog()
   const occasion = occasionBySlug(slug)
   if (!occasion) {
     return (
@@ -22,7 +24,7 @@ export default function Occasion() {
       </>
     )
   }
-  const items = productsForOccasion(occasion.id)
+  const items = productsForOccasion(occasion.id, products)
   return (
     <>
       <Seo title={occasion.title} description={occasion.summary} path={`/occasions/${occasion.slug}`} />

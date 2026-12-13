@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom"
-import { products } from "../data/products.ts"
+import { productsForEdition } from "../lib/catalog-helpers.ts"
+import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { ProductCard } from "../components/shop/ProductCard.tsx"
 import { PageHeader } from "../components/ui/PageHeader.tsx"
 import { Seo } from "../components/ui/Seo.tsx"
@@ -11,8 +12,9 @@ const editions = {
 
 export default function SpecialEdition() {
   const { edition = "" } = useParams()
-  const page = edition === "marvel" || edition === "dc" ? editions[edition] : null
-  if (!page) {
+  const { products } = useSiteCatalog()
+  const editionKey = edition === "marvel" || edition === "dc" ? edition : null
+  if (!editionKey) {
     return (
       <div className="mx-auto max-w-6xl px-5 py-20">
         <h1 className="font-serif text-5xl">That edition isn't listed.</h1>
@@ -22,7 +24,8 @@ export default function SpecialEdition() {
       </div>
     )
   }
-  const items = products.filter((product) => product.edition === edition)
+  const page = editions[editionKey]
+  const items = productsForEdition(editionKey, products)
   return (
     <>
       <Seo title={page.title} description={page.note} path={`/special/${edition}`} />

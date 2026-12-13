@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import type { Product } from "../../data/types.ts"
+import type { CatalogProduct } from "../../data/types.ts"
 import { inr } from "../../lib/format.ts"
 import { isIndianMobile, normalizeIndianMobile } from "../../lib/validation.js"
 import { useRazorpay } from "../../hooks/useRazorpay.ts"
@@ -13,7 +13,7 @@ const fields = [
   ["pincode", "PIN code", "postal-code"],
 ] as const
 
-export function CheckoutButton({ product, variantId }: { product: Product; variantId?: string }) {
+export function CheckoutButton({ product, variantId }: { product: CatalogProduct; variantId?: string }) {
   const navigate = useNavigate()
   const { load } = useRazorpay()
   const [address, setAddress] = useState({ name: "", phone: "", line1: "", city: "", pincode: "" })
@@ -107,7 +107,6 @@ export function CheckoutButton({ product, variantId }: { product: Product; varia
       }}
     >
       <p className="font-serif text-3xl">{product.pricePaise ? inr(product.pricePaise) : ""}</p>
-      {product.testCheckout ? <p className="text-sm text-copper">Sample listing for test mode. Remove before launch.</p> : null}
       {fields.map(([key, label, autoComplete]) => (
         <label key={key} className="grid gap-1 text-sm">
           {label}

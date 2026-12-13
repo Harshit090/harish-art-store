@@ -1,7 +1,7 @@
 import { imageSlots } from "../../src/data/slots.ts"
 import { imageError, publicUrls } from "../../src/lib/media.js"
 import type { Env } from "../env.ts"
-import { isAdmin } from "./admin.js"
+import { activePassword, isAdmin, loadAuth } from "./admin.js"
 import { json } from "./http.ts"
 
 const allowed: readonly string[] = imageSlots.map((slot) => slot.id)
@@ -50,7 +50,8 @@ export async function mediaFile(env: Env, slot: string) {
 }
 
 async function requireAdmin(request: Request, env: Env) {
-  if (await isAdmin(request.headers.get("cookie"), env.ADMIN_PASSWORD ?? "")) return null
+  const password = activePassword(await loadAuth(env.MEDIA), env.ADMIN_PASSWORD ?? "")
+  if (await isAdmin(request.headers.get("cookie"), password)) return null
   return json({ error: "Sign in again." }, 401)
 }
 

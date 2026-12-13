@@ -1,5 +1,5 @@
-import { productById } from "../../src/data/products.ts"
 import { budgets, enquiryOccasions, interestsFor, occasionLabel, timelines } from "../../src/lib/enquiry.ts"
+import { readStore } from "../lib/catalog.ts"
 import { parseLead } from "../../src/lib/lead.js"
 import { enquiryText } from "../../src/lib/whatsapp.ts"
 import type { PagesFunction } from "../env.ts"
@@ -35,13 +35,14 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
   const token = body && typeof body === "object" && "token" in body ? body.token : undefined
   if (!(await turnstileOk(env.TURNSTILE_SECRET, token, ip))) return json({ error: "Spam check failed." }, 400)
 
+  const { products } = await readStore(env)
   const parsed = parseLead(body, {
     occasions: enquiryOccasions.map((item) => item.id),
     budgets: [...budgets],
     timelines: [...timelines],
-    interestsFor,
+    interestsFor: (occasion) => interestsFor(occasion, products),
     product: (id) => {
-      const product = productById(id)
+      const product = products.find((item) => item.id === id && item.published)
       return product ? { id: product.id, variants: product.variants } : undefined
     },
   })
@@ -50,7 +51,7 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
   const lead = parsed.value
   const text = [
     enquiryText({ ...lead, occasion: occasionLabel(lead.occasion) }),
-    lead.productId ? `Product: ${productById(lead.productId)?.name ?? lead.productId}` : "",
+    lead.productId ? `Product: ${products.find((item) => item.id === lead.productId)?.name ?? lead.productId}` : "",
     `Page: ${lead.sourcePage}`,
     `At: ${new Date().toISOString()}`,
   ]

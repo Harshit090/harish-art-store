@@ -1,4 +1,5 @@
-import { asGalleryItem, products } from "../data/products.ts"
+import { asGalleryItem } from "../lib/catalog-helpers.ts"
+import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { site } from "../data/site.ts"
 import { howItWorks, occasionStory } from "../data/stories.ts"
 import { testimonials } from "../data/home.ts"
@@ -17,7 +18,8 @@ const description =
   "Custom photo frames, keychains, perfumes, and occasion gifts from Harish Collection in Jaipur."
 
 export default function Home() {
-  const rail = products.filter((product) => !product.testCheckout).slice(0, 8).map(asGalleryItem)
+  const { products } = useSiteCatalog()
+  const rail = products.slice(0, 8).map(asGalleryItem)
   return (
     <>
       <Seo

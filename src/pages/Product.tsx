@@ -1,19 +1,23 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { productById } from "../data/products.ts"
 import { site } from "../data/site.ts"
 import { interestLabel, isEnquiryOccasion } from "../lib/enquiry.ts"
+import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { ContactFlow } from "../components/contact/ContactFlow.tsx"
 import { CheckoutButton } from "../components/shop/CheckoutButton.tsx"
-import { Placeholder } from "../components/ui/Placeholder.tsx"
+import { ProductImage } from "../components/shop/ProductImage.tsx"
 import { Seo } from "../components/ui/Seo.tsx"
 
 export default function Product() {
   const { id = "" } = useParams()
+  const { productById, loading } = useSiteCatalog()
   const product = productById(id)
   const [variant, setVariant] = useState("")
   const [open, setOpen] = useState(false)
   const [hint, setHint] = useState("")
+  if (loading) {
+    return <p className="mx-auto max-w-6xl px-5 py-20 text-muted">Loading…</p>
+  }
   if (!product) {
     return (
       <>
@@ -47,7 +51,7 @@ export default function Product() {
         }}
       />
       <article className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2">
-        <Placeholder label={product.name} tone={product.tone} className="aspect-[4/5]" />
+        <ProductImage product={product} className="aspect-[4/5]" />
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-copper">{product.edition ? `${product.edition} edition` : "Harish Collection"}</p>
           <h1 className="mt-3 font-serif text-5xl">{label}</h1>

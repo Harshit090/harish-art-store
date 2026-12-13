@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useLocation } from "react-router-dom"
+import { useSiteCatalog } from "../site-catalog.tsx"
 import {
   budgets,
   enquiryOccasions,
@@ -40,13 +41,14 @@ function readDraft(): Partial<Draft> {
 }
 
 export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Preset; onDone?: () => void; tone?: "plain" | "inverse" }) {
+  const { products } = useSiteCatalog()
   const location = useLocation()
   const stored = preset ? {} : readDraft()
   const starting = preset?.occasion && isEnquiryOccasion(preset.occasion) ? preset.occasion : stored.occasion && isEnquiryOccasion(stored.occasion) ? stored.occasion : ""
   const [step, setStep] = useState<1 | 2 | 3>(stored.step === 2 || stored.step === 3 ? stored.step : 1)
   const [occasion, setOccasion] = useState(starting)
   const [interests, setInterests] = useState<string[]>(() => {
-    const allowed = new Set(starting ? interestsFor(starting) : [])
+    const allowed = new Set(starting ? interestsFor(starting, products) : [])
     return (preset?.interests ?? stored.interests ?? []).filter((item) => allowed.has(item))
   })
   const [budget, setBudget] = useState(stored.budget ?? "")
@@ -92,7 +94,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
 
   function choose(id: EnquiryOccasionId) {
     setOccasion(id)
-    setInterests((preset?.interests ?? []).filter((item) => interestsFor(id).includes(item)))
+    setInterests((preset?.interests ?? []).filter((item) => interestsFor(id, products).includes(item)))
     setError("")
   }
 
@@ -161,7 +163,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
     }
   }
 
-  const chips = occasion ? interestsFor(occasion) : []
+  const chips = occasion ? interestsFor(occasion, products) : []
   const fallback = isIndianMobile(phone)
     ? whatsappHref(enquiryText({ phone: normalizeIndianMobile(phone), occasion: occasionLabel(occasion), interests, budget, timeline, variant: preset?.variant ?? "" }))
     : ""

@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Outlet, useLocation } from "react-router-dom"
+import { SiteCatalog } from "../site-catalog.tsx"
 import { SiteImages } from "../site-images.tsx"
 import { scrollPage, useLenis } from "../../hooks/useLenis.ts"
 import { Footer } from "./Footer.tsx"
@@ -28,6 +29,7 @@ export function Layout() {
 
   return (
     <SiteImages>
+      <SiteCatalog>
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-bg focus:px-3 focus:py-2"
@@ -40,6 +42,7 @@ export function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      </SiteCatalog>
     </SiteImages>
   )
 }

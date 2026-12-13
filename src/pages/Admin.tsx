@@ -1,16 +1,53 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useSearchParams } from "react-router-dom"
 import { Helmet } from "react-helmet-async"
 import { imageSlots, type SlotId } from "../data/slots.ts"
 import { imageError } from "../lib/media.js"
+import { AdminProducts } from "./admin-products.tsx"
 
 const allowed = imageSlots.map((slot) => slot.id)
 
 async function read(res: Response) {
   try {
-    return (await res.json()) as { ok?: boolean; error?: string }
+    return (await res.json()) as { ok?: boolean; error?: string; mailed?: boolean }
   } catch {
     return {}
   }
+}
+
+function PasswordField({
+  label,
+  value,
+  onChange,
+  show,
+  onToggle,
+  autoComplete,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  show: boolean
+  onToggle: () => void
+  autoComplete: string
+}) {
+  return (
+    <div className="grid gap-2">
+      <span className="flex items-center justify-between">
+        <label htmlFor="studio-password">{label}</label>
+        <button type="button" className="text-sm underline underline-offset-4" onClick={onToggle}>
+          {show ? "Hide password" : "Show password"}
+        </button>
+      </span>
+      <input
+        id="studio-password"
+        type={show ? "text" : "password"}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="border border-ink/20 bg-bg px-3 py-2"
+      />
+    </div>
+  )
 }
 
 function groups() {
@@ -103,10 +140,16 @@ function SlotRow({
 }
 
 export default function Admin() {
+  const [params, setParams] = useSearchParams()
+  const resetToken = params.get("reset") ?? ""
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [password, setPassword] = useState("")
+  const [nextPassword, setNextPassword] = useState("")
+  const [show, setShow] = useState(false)
   const [error, setError] = useState("")
+  const [note, setNote] = useState("")
   const [images, setImages] = useState<Record<string, string>>({})
+  const [tab, setTab] = useState<"photos" | "products">("photos")
 
   function loadImages() {
     fetch("/api/media")
@@ -147,6 +190,40 @@ export default function Admin() {
     setAuthed(true)
   }
 
+  async function sendLink() {
+    setError("")
+    setNote("")
+    const res = await fetch("/api/admin/password-link", { method: "POST" })
+    const data = await read(res)
+    if (!res.ok) {
+      setError(data.error ?? "Could not send the email.")
+      return
+    }
+    setNote(
+      data.mailed === false
+        ? "Email isn't set up on this machine. The link was printed in the terminal that is running the site."
+        : "Sent. Only the owner's email receives the link. It expires in one hour.",
+    )
+  }
+
+  async function changePassword(event: FormEvent) {
+    event.preventDefault()
+    setError("")
+    const res = await fetch("/api/admin/password", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: resetToken, password: nextPassword }),
+    })
+    const data = await read(res)
+    if (!res.ok) {
+      setError(data.error ?? "Could not change the password.")
+      return
+    }
+    setNextPassword("")
+    setParams({}, { replace: true })
+    setAuthed(true)
+  }
+
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" })
     setAuthed(false)
@@ -155,46 +232,87 @@ export default function Admin() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
       <Helmet>
-        <title>Studio images</title>
+        <title>Studio</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <p className="text-xs uppercase tracking-[0.22em] text-copper">Studio</p>
-      <h1 className="mt-3 font-serif text-5xl">Images</h1>
-      <p className="mt-4 max-w-xl text-muted">
-        Replace the coloured blocks on the home page and in the gallery. An empty section keeps its placeholder. Product photos stay as they are.
-      </p>
+      <h1 className="mt-3 font-serif text-5xl">Manage</h1>
+      <p className="mt-4 max-w-xl text-muted">Update section photos and the shop catalogue. Sign in once; your session lasts until you sign out.</p>
       {authed === null ? <p className="mt-10">Checking…</p> : null}
-      {authed === false ? (
+      {authed === false && resetToken ? (
+        <form className="mt-10 grid max-w-sm gap-3" onSubmit={(event) => void changePassword(event)}>
+          <PasswordField
+            label="New password"
+            value={nextPassword}
+            onChange={setNextPassword}
+            show={show}
+            onToggle={() => setShow((value) => !value)}
+            autoComplete="new-password"
+          />
+          <button type="submit" className="bg-emerald-700 px-4 py-2 text-bg">
+            Save password
+          </button>
+          {error ? <p className="text-sm">{error}</p> : null}
+        </form>
+      ) : null}
+      {authed === false && !resetToken ? (
         <form className="mt-10 grid max-w-sm gap-3" onSubmit={(event) => void login(event)}>
-          <label className="grid gap-2">
-            Password
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="border border-ink/20 bg-bg px-3 py-2"
-            />
-          </label>
+          <PasswordField
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            show={show}
+            onToggle={() => setShow((value) => !value)}
+            autoComplete="current-password"
+          />
           <button type="submit" className="bg-emerald-700 px-4 py-2 text-bg">
             Sign in
           </button>
+          <button type="button" className="justify-self-start underline underline-offset-4" onClick={() => void sendLink()}>
+            Email a link to change the password
+          </button>
+          {note ? <p className="text-sm text-muted">{note}</p> : null}
           {error ? <p className="text-sm">{error}</p> : null}
         </form>
       ) : null}
       {authed ? (
         <>
-          <button type="button" className="mt-6 underline underline-offset-4" onClick={() => void logout()}>
-            Sign out
-          </button>
-          {groups().map(([group, slots]) => (
-            <section key={group} className="mt-12">
-              <h2 className="font-serif text-3xl">{group}</h2>
-              {slots.map((slot) => (
-                <SlotRow key={slot.id} slot={slot} url={images[slot.id]} onDone={loadImages} />
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className={`px-4 py-2 text-sm ${tab === "photos" ? "bg-emerald-700 text-bg" : "bg-band"}`}
+                onClick={() => setTab("photos")}
+              >
+                Photos
+              </button>
+              <button
+                type="button"
+                className={`px-4 py-2 text-sm ${tab === "products" ? "bg-emerald-700 text-bg" : "bg-band"}`}
+                onClick={() => setTab("products")}
+              >
+                Products
+              </button>
+            </div>
+            <button type="button" className="text-sm underline underline-offset-4" onClick={() => void logout()}>
+              Sign out
+            </button>
+          </div>
+          {tab === "photos" ? (
+            <>
+              <p className="mt-6 max-w-xl text-muted">Replace the coloured blocks on the home page and in the gallery. An empty slot keeps its placeholder.</p>
+              {groups().map(([group, slots]) => (
+                <section key={group} className="mt-12">
+                  <h2 className="font-serif text-3xl">{group}</h2>
+                  {slots.map((slot) => (
+                    <SlotRow key={slot.id} slot={slot} url={images[slot.id]} onDone={loadImages} />
+                  ))}
+                </section>
               ))}
-            </section>
-          ))}
+            </>
+          ) : (
+            <AdminProducts />
+          )}
         </>
       ) : null}
     </div>

@@ -1,4 +1,4 @@
-import { productById } from "../../src/data/products.ts"
+import { orderCatalogProduct } from "../lib/catalog.ts"
 import { isIndianMobile, normalizeIndianMobile } from "../../src/lib/validation.js"
 import type { PagesFunction } from "../env.ts"
 import { json } from "../lib/http.ts"
@@ -23,7 +23,7 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
   }
   if (!body || typeof body !== "object") return json({ error: "Invalid order" }, 400)
   const record = body as Record<string, unknown>
-  const product = productById(typeof record.productId === "string" ? record.productId : "")
+  const product = await orderCatalogProduct(env, typeof record.productId === "string" ? record.productId : "")
   if (!product || product.purchaseMode !== "razorpay" || product.pricePaise == null) {
     return json({ error: "This item is made to order. Continue on WhatsApp." }, 400)
   }

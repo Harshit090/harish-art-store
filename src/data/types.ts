@@ -32,6 +32,25 @@ export type Product = {
   testCheckout?: true
 }
 
+export type CatalogKind = "print" | "gift"
+
+export type CatalogProduct = {
+  id: string
+  name: string
+  summary: string
+  occasions: OccasionId[]
+  categories: CategoryId[]
+  purchaseMode: PurchaseMode
+  pricePaise?: number
+  tone: Tone
+  edition?: "marvel" | "dc"
+  variants?: Variant[]
+  published: boolean
+  kind: CatalogKind
+  imageUpdated?: number
+  imageUrl?: string
+}
+
 export type Artwork = {
   id: string
   title: string
