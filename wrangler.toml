@@ -11,6 +11,5 @@ LEAD_EMAIL = "Hr.kumar231996@gmail.com"
 binding = "MEDIA"
 id = "e97a40dfe7ca44319dd232c869f3cb3b"
 
-[[r2_buckets]]
-binding = "IMAGES"
-bucket_name = "harish-images"
+# Lite deploy: no R2 until you enable it in Cloudflare. When ready, create bucket
+# harish-images and add [[r2_buckets]] binding = "IMAGES" plus a Pages binding.
