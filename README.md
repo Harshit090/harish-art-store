@@ -10,6 +10,8 @@ npm run build
 npx wrangler pages dev dist
 ```
 
+**Going live:** follow **[SETUP_WALKTHROUGH.md](./SETUP_WALKTHROUGH.md)** step by step (first-time Cloudflare + GitHub). Reference: **[DEPLOY.md](./DEPLOY.md)**.
+
 Copy `.env.example` into `.env` for `VITE_` keys, and into `.dev.vars` for Wrangler. Razorpay, Resend, and Turnstile stay empty until the studio has keys.
 
 ## Studio workflow
