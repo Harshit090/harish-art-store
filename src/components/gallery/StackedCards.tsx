@@ -46,7 +46,7 @@ export function StackedCards({
             <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[4/5]" />
           </>
         )
-        const className = reduced ? "mb-8 block" : "sticky top-24 mb-8 block bg-bg"
+        const className = reduced ? "mb-8 block" : "site-sticky-gallery-card mb-8 block bg-bg"
         return item.href ? (
           <Link key={item.id} to={item.href} data-card className={className}>
             {body}

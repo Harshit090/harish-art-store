@@ -47,6 +47,7 @@ export type CatalogProduct = {
   variants?: Variant[]
   published: boolean
   kind: CatalogKind
+  stockQty?: number
   imageUpdated?: number
   imageUrl?: string
 }

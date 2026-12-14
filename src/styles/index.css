@@ -40,6 +40,35 @@ body {
   overflow-x: clip;
 }
 
+/* Sticky layers: header z-40, studio bar z-35, in-page nav z-20 */
+.site-sticky-below-header {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+}
+
+html[data-studio-chrome] .site-sticky-below-header {
+  top: var(--chrome-stack-h, 7.5rem);
+}
+
+.scroll-mt-below-header {
+  scroll-margin-top: 4rem;
+}
+
+html[data-studio-chrome] .scroll-mt-below-header {
+  scroll-margin-top: var(--chrome-stack-h, 7.5rem);
+}
+
+.site-sticky-gallery-card {
+  position: sticky;
+  top: 6rem;
+  z-index: 10;
+}
+
+html[data-studio-chrome] .site-sticky-gallery-card {
+  top: calc(var(--chrome-stack-h, 7.5rem) + 1.5rem);
+}
+
 :focus-visible {
   outline: 2px solid var(--emerald-700);
   outline-offset: 3px;
@@ -112,6 +141,19 @@ dialog::backdrop {
   }
 }
 
+@keyframes studio-view-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.studio-view-enter {
+  animation: studio-view-enter 420ms var(--ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
   a,
   button {
@@ -121,6 +163,7 @@ dialog::backdrop {
   .page-enter,
   .animate-step,
   .fade-enter,
+  .studio-view-enter,
   dialog,
   dialog::backdrop {
     animation: none;

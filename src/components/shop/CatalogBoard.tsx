@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type TransitionEvent } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type TransitionEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import type { CatalogProduct, Tone } from "../../data/types.ts"
 import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
@@ -7,28 +7,19 @@ import { interestLabel, isEnquiryOccasion } from "../../lib/enquiry.ts"
 import { inr } from "../../lib/format.ts"
 import { afterClose, closedPanel, pickProduct, type Panel } from "../../lib/catalog-motion.js"
 import { ContactFlow } from "../contact/ContactFlow.tsx"
+import { shopGroups } from "../../data/shop-groups.ts"
+import { filterShopProducts, maxOrderQty, productInShopGroup, productOutOfStock, type ShopProductFilters } from "../../lib/catalog-filters.js"
+import { browseEase, browseSlideMs } from "../../lib/browse-motion.ts"
 import { ProductImage } from "./ProductImage.tsx"
 
-const ease = "cubic-bezier(0.5, 0, 0, 1)"
-const pageMs = 1000
+export { shopGroups } from "../../data/shop-groups.ts"
+
+const ease = browseEase
+const pageMs = browseSlideMs
 const slideMs = 760
 const closeMs = 480
 const openMs = 600
 const maxQty = 5
-
-export const shopGroups = [
-  { id: "frames", label: "Photo frames", blurb: "Wood, acrylic, and lit frames. The photograph is the piece. Finish and size are chosen with the studio." },
-  { id: "wall-art", label: "Wall art", blurb: "Prints and files for a wall. One image, scaled for the room." },
-  { id: "gifts", label: "Gifts", blurb: "Mugs, bottles, hampers, clocks, and the smaller gifts." },
-  { id: "apparel", label: "Apparel", blurb: "Painted and printed clothing. Size is chosen on the piece, after you open it." },
-] as const
-
-function groupId(product: CatalogProduct) {
-  if (product.categories.includes("apparel")) return "apparel"
-  if (product.categories.includes("frames")) return "frames"
-  if (product.kind === "print" || product.categories.includes("wall-art") || product.categories.includes("digital")) return "wall-art"
-  return "gifts"
-}
 
 function wash(tone: Tone) {
   if (tone === "green") return "color-mix(in srgb, rgb(var(--emerald-500-rgb)) 35%, var(--bg))"
@@ -48,10 +39,6 @@ function rowsOf<T>(list: T[], cols: number) {
   return rows
 }
 
-function inCategory(product: CatalogProduct, id: string) {
-  return groupId(product) === id
-}
-
 function priceLabel(product: CatalogProduct, qty: number) {
   if (product.purchaseMode === "razorpay" && product.pricePaise) return inr(product.pricePaise * qty)
   return "Made to order"
@@ -61,10 +48,14 @@ export function CatalogBoard({
   products,
   category,
   onCategory,
+  shopFilters,
+  filterBar,
 }: {
   products: CatalogProduct[]
   category: string
   onCategory: (id: string) => void
+  shopFilters: ShopProductFilters
+  filterBar?: ReactNode
 }) {
   const reduced = useReducedMotion()
   const [panel, setPanel] = useState<Panel>(closedPanel())
@@ -79,6 +70,7 @@ export function CatalogBoard({
   const booted = useRef(false)
   const colsRef = useRef(cols)
   const navigate = useNavigate()
+  const buyerProducts = useMemo(() => filterShopProducts(products, shopFilters), [products, shopFilters])
 
   useEffect(() => {
     const apply = () => setCols(columns())
@@ -116,13 +108,21 @@ export function CatalogBoard({
   }, [panel.openId])
 
   useEffect(() => {
+    if (!panel.openId) return
+    const product = buyerProducts.find((item) => item.id === panel.openId)
+    if (!product) return
+    const cap = maxOrderQty(product, maxQty)
+    setQty((value) => Math.min(Math.max(1, value), cap))
+  }, [panel.openId, buyerProducts])
+
+  useEffect(() => {
     if (booted.current) return
-    const visible = products.filter((product) => inCategory(product, category))
+    const visible = buyerProducts.filter((product) => productInShopGroup(product, category))
     const row = rowsOf(visible, cols)[0]
     if (!row) return
     booted.current = true
     setPanel({ ...closedPanel(), openId: row[0].id, rowKey: row.map((item) => item.id).join("|") })
-  }, [products, category, cols])
+  }, [buyerProducts, category, cols])
 
   useEffect(() => {
     if (colsRef.current === cols) return
@@ -210,10 +210,10 @@ export function CatalogBoard({
     const observer = new ResizeObserver(apply)
     observer.observe(page)
     return () => observer.disconnect()
-  }, [category, products, cols])
+  }, [category, buyerProducts, cols])
 
   const pageProps = {
-    products,
+    products: buyerProducts,
     cols,
     grown,
     variants,
@@ -228,14 +228,17 @@ export function CatalogBoard({
     onSlideEnd,
   }
 
+  const tuck = filterBar ? "-mt-10" : "-mt-20"
+
   return (
     <div>
-      <div className="relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-5 pt-8 md:px-8">
+      {filterBar}
+      <div className={`relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8 ${filterBar ? "mt-2 pt-4" : "pt-8"}`}>
         <span />
         <CategoryRail active={category} onSelect={select} />
         <span />
       </div>
-      <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
+      <div className={`${tuck} overflow-hidden`} style={frameHeight != null ? { height: frameHeight } : undefined}>
         <div
           ref={trackRef}
           className="flex items-start"
@@ -349,7 +352,7 @@ function CatalogPage({
   onSlideEnd: (event: TransitionEvent<HTMLDivElement>) => void
 }) {
   const group = shopGroups.find((item) => item.id === categoryId)
-  const list = products.filter((product) => inCategory(product, categoryId))
+  const list = products.filter((product) => productInShopGroup(product, categoryId))
   const lead = list[0]
   const rows = rowsOf(list, cols)
   return (
@@ -542,6 +545,8 @@ function StripFace({
   const count = variants.length
   const variant = variants[variantIndex] ?? variants[0]
   const label = interestLabel(product)
+  const soldOut = productOutOfStock(product)
+  const orderMax = maxOrderQty(product, maxQty)
 
   function step(delta: number) {
     if (count < 2) return
@@ -574,19 +579,20 @@ function StripFace({
       <div className="flex min-w-0 flex-col gap-2 px-3 py-3">
         <p className="font-serif text-2xl">{priceLabel(product, qty)}</p>
         <div className="flex items-center gap-2">
-          <button type="button" aria-label="Fewer" className="rounded-lg bg-bg px-2 py-1" onClick={() => onQty(Math.max(1, qty - 1))}>
+          <button type="button" aria-label="Fewer" className="rounded-lg bg-bg px-2 py-1 disabled:opacity-40" disabled={soldOut} onClick={() => onQty(Math.max(1, qty - 1))}>
             −
           </button>
           <span>{qty}</span>
-          <button type="button" aria-label="More" className="rounded-lg bg-bg px-2 py-1" onClick={() => onQty(Math.min(maxQty, qty + 1))}>
+          <button type="button" aria-label="More" className="rounded-lg bg-bg px-2 py-1 disabled:opacity-40" disabled={soldOut} onClick={() => onQty(Math.min(orderMax, qty + 1))}>
             +
           </button>
         </div>
+        {soldOut ? <p className="text-sm text-muted">Out of stock</p> : null}
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="rounded-lg bg-emerald-700 px-3 py-2 text-sm text-bg hover:bg-emerald-500" onClick={onAdd}>
+          <button type="button" className="rounded-lg bg-emerald-700 px-3 py-2 text-sm text-bg hover:bg-emerald-500 disabled:opacity-40" disabled={soldOut} onClick={onAdd}>
             Add to cart
           </button>
-          <button type="button" className="rounded-lg bg-ink px-3 py-2 text-sm text-bg" onClick={onBuy}>
+          <button type="button" className="rounded-lg bg-ink px-3 py-2 text-sm text-bg disabled:opacity-40" disabled={soldOut} onClick={onBuy}>
             {product.purchaseMode === "razorpay" && product.pricePaise ? "Buy now" : "Order"}
           </button>
         </div>

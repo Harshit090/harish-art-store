@@ -23,6 +23,16 @@ function easeInOut(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2
 }
 
+export function scrollPageTop(duration = 0.55) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (current) {
+    moving = false
+    current.scrollTo(0, reduce || duration <= 0 ? { immediate: true } : { duration, easing: easeInOut })
+    return
+  }
+  window.scrollTo(0, 0)
+}
+
 export function scrollPage(target: number | string) {
   if (typeof target === "string" && !section(target)) return
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches

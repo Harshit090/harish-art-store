@@ -4,7 +4,7 @@ import { Placeholder } from "../ui/Placeholder.tsx"
 
 export function GiftCategories() {
   return (
-    <section id="gifts" className="scroll-mt-16 bg-band px-5 py-20">
+    <section id="gifts" className="scroll-mt-below-header bg-band px-5 py-20">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs uppercase tracking-[0.22em] text-copper">Find their kind of wonderful</p>
         <h2 className="mt-3 font-serif text-5xl text-ink md:text-6xl">Gifts worth giving.</h2>

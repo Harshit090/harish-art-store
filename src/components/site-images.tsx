@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { useLocation } from "react-router-dom"
-
-const Images = createContext<Record<string, string>>({})
+import { isStudioRoute } from "../lib/route-transition.ts"
 
 function asMap(data: unknown) {
   if (!data || typeof data !== "object") return {}
@@ -12,11 +11,26 @@ function asMap(data: unknown) {
   return out
 }
 
+const Images = createContext<Record<string, string>>({})
+const RefreshImages = createContext<() => void>(() => {})
+
 export function SiteImages({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const [images, setImages] = useState<Record<string, string>>({})
 
+  const refresh = useCallback(() => {
+    fetch("/api/media")
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => setImages(asMap(data)))
+      .catch(() => {})
+  }, [])
+
+  const prevPath = useRef(pathname)
   useEffect(() => {
+    const prev = prevPath.current
+    prevPath.current = pathname
+    if (isStudioRoute(pathname) && isStudioRoute(prev)) return
+
     let gone = false
     fetch("/api/media")
       .then((res) => (res.ok ? res.json() : {}))
@@ -29,9 +43,17 @@ export function SiteImages({ children }: { children: ReactNode }) {
     }
   }, [pathname])
 
-  return <Images.Provider value={images}>{children}</Images.Provider>
+  return (
+    <RefreshImages.Provider value={refresh}>
+      <Images.Provider value={images}>{children}</Images.Provider>
+    </RefreshImages.Provider>
+  )
 }
 
 export function useSiteImages() {
   return useContext(Images)
+}
+
+export function useRefreshSiteImages() {
+  return useContext(RefreshImages)
 }

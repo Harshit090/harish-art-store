@@ -54,6 +54,14 @@ export function parseProduct(raw) {
 
   const imageUpdated = Number.isInteger(raw.imageUpdated) && raw.imageUpdated > 0 ? raw.imageUpdated : undefined
 
+  let stockQty
+  if (raw.stockQty != null && raw.stockQty !== "") {
+    if (!Number.isInteger(raw.stockQty) || raw.stockQty < 0 || raw.stockQty > 99999) {
+      return { error: "Stock must be a whole number from 0 to 99999." }
+    }
+    stockQty = raw.stockQty
+  }
+
   return {
     product: {
       id,
@@ -69,6 +77,7 @@ export function parseProduct(raw) {
       tone,
       edition,
       imageUpdated,
+      ...(stockQty !== undefined ? { stockQty } : {}),
     },
   }
 }

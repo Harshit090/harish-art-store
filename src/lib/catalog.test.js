@@ -38,6 +38,14 @@ test("parseCatalog catches duplicate ids", () => {
   assert.match(result.error ?? "", /Duplicate/)
 })
 
+test("parseProduct accepts stockQty and rejects invalid stock", () => {
+  const ok = parseProduct({ ...base, stockQty: 12 })
+  assert.ok("product" in ok)
+  assert.equal(ok.product.stockQty, 12)
+  assert.match(parseProduct({ ...base, stockQty: -1 }).error ?? "", /Stock/)
+  assert.match(parseProduct({ ...base, stockQty: 1.5 }).error ?? "", /Stock/)
+})
+
 test("publicProducts only returns published rows with image urls when stamped", () => {
   const rows = publicProducts([
     { ...base, published: true, imageUpdated: 1 },

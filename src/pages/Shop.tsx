@@ -1,6 +1,10 @@
+import { useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
+import { CatalogBoard } from "../components/shop/CatalogBoard.tsx"
+import { ShopFilterBar } from "../components/shop/ShopFilterBar.tsx"
 import { useSiteCatalog } from "../components/site-catalog.tsx"
-import { CatalogBoard, shopGroups } from "../components/shop/CatalogBoard.tsx"
+import { shopGroups } from "../data/shop-groups.ts"
+import { shopFiltersFromSearchParams, writeShopSearchParams } from "../lib/shop-url-filters.ts"
 import { Seo } from "../components/ui/Seo.tsx"
 
 export default function Shop() {
@@ -16,10 +20,14 @@ export default function Shop() {
   }
   const listed = shopGroups.find((item) => item.id === requested)
   const category = listed?.id ?? (requested ? alias[requested] : undefined) ?? "frames"
+  const shopFilters = useMemo(() => shopFiltersFromSearchParams(params), [params])
 
   function select(id: string) {
-    if (id === "frames") setParams({})
-    else setParams({ category: id })
+    setParams(writeShopSearchParams(id, shopFilters))
+  }
+
+  function setShopFilters(next: typeof shopFilters) {
+    setParams(writeShopSearchParams(category, next))
   }
 
   return (
@@ -32,7 +40,15 @@ export default function Shop() {
           The catalogue is empty. Studio team: sign in under Manage photos, open Products, and import the notebook list.
         </p>
       ) : null}
-      {!loading && !error && products.length > 0 ? <CatalogBoard products={products} category={category} onCategory={select} /> : null}
+      {!loading && !error && products.length > 0 ? (
+        <CatalogBoard
+          products={products}
+          category={category}
+          onCategory={select}
+          shopFilters={shopFilters}
+          filterBar={<ShopFilterBar filters={shopFilters} onChange={setShopFilters} />}
+        />
+      ) : null}
     </>
   )
 }

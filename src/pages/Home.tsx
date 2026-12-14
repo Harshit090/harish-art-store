@@ -85,7 +85,7 @@ export default function Home() {
         </div>
       </section>
       <ContactInfo />
-      <section id="contact" className="scroll-mt-16 bg-emerald-700 px-5 py-20 text-bg">
+      <section id="contact" className="scroll-mt-below-header bg-emerald-700 px-5 py-20 text-bg">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-serif text-5xl md:text-6xl">Tell us what you have in mind.</h2>
           <div className="mt-10">
