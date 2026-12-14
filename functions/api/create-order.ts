@@ -1,3 +1,4 @@
+import { maxOrderQty, productOutOfStock } from "../../src/lib/catalog-filters.js"
 import { orderCatalogProduct } from "../lib/catalog.ts"
 import { isIndianMobile, normalizeIndianMobile } from "../../src/lib/validation.js"
 import type { PagesFunction } from "../env.ts"
@@ -27,12 +28,18 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
   if (!product || product.purchaseMode !== "razorpay" || product.pricePaise == null) {
     return json({ error: "This item is made to order. Continue on WhatsApp." }, 400)
   }
+  if (productOutOfStock(product)) return json({ error: "This item is sold out." }, 400)
   const variantId = typeof record.variantId === "string" ? record.variantId : ""
   const variant = product.variants?.find((item) => item.id === variantId)
   if (product.variants?.length && !variant) return json({ error: "Choose a size." }, 400)
 
   const quantity = record.quantity == null ? 1 : record.quantity
-  const amount = orderAmount(product.pricePaise, typeof quantity === "number" ? quantity : Number.NaN)
+  const qty = typeof quantity === "number" ? quantity : Number.NaN
+  const cap = maxOrderQty(product, 5)
+  if (!Number.isInteger(qty) || qty < 1 || qty > cap) {
+    return json({ error: qty > cap && cap > 0 ? "Not enough in stock." : "Invalid quantity" }, 400)
+  }
+  const amount = orderAmount(product.pricePaise, qty)
   if (amount == null) return json({ error: "Invalid quantity" }, 400)
 
   const address = record.address

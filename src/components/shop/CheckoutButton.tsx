@@ -13,7 +13,17 @@ const fields = [
   ["pincode", "PIN code", "postal-code"],
 ] as const
 
-export function CheckoutButton({ product, variantId, quantity = 1 }: { product: CatalogProduct; variantId?: string; quantity?: number }) {
+export function CheckoutButton({
+  product,
+  variantId,
+  quantity = 1,
+  disabled = false,
+}: {
+  product: CatalogProduct
+  variantId?: string
+  quantity?: number
+  disabled?: boolean
+}) {
   const navigate = useNavigate()
   const { load } = useRazorpay()
   const [address, setAddress] = useState({ name: "", phone: "", line1: "", city: "", pincode: "" })
@@ -21,7 +31,7 @@ export function CheckoutButton({ product, variantId, quantity = 1 }: { product: 
   const [message, setMessage] = useState("")
 
   async function buy() {
-    if (status === "loading") return
+    if (disabled || status === "loading") return
     if (
       address.name.trim().length < 2 ||
       !isIndianMobile(address.phone) ||
@@ -126,8 +136,13 @@ export function CheckoutButton({ product, variantId, quantity = 1 }: { product: 
           {message}
         </p>
       ) : null}
-      <button type="submit" className="bg-emerald-700 px-6 py-3 text-bg hover:bg-emerald-500" disabled={status === "loading"} aria-busy={status === "loading"}>
-        {status === "loading" ? "Opening checkout…" : "Buy now"}
+      <button
+        type="submit"
+        className="bg-emerald-700 px-6 py-3 text-bg hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={disabled || status === "loading"}
+        aria-busy={status === "loading"}
+      >
+        {disabled ? "Sold out" : status === "loading" ? "Opening checkout…" : "Buy now"}
       </button>
     </form>
   )

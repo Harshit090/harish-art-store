@@ -4,6 +4,7 @@ import { CatalogBoard } from "../components/shop/CatalogBoard.tsx"
 import { ShopFilterBar } from "../components/shop/ShopFilterBar.tsx"
 import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { shopGroups } from "../data/shop-groups.ts"
+import { emptyShopFilters } from "../lib/catalog-filters.js"
 import { shopFiltersFromSearchParams, writeShopSearchParams } from "../lib/shop-url-filters.ts"
 import { Seo } from "../components/ui/Seo.tsx"
 
@@ -36,9 +37,7 @@ export default function Shop() {
       {loading ? <p className="mx-auto max-w-6xl px-5 py-12 text-muted">Loading the catalogue…</p> : null}
       {error ? <p className="mx-auto max-w-6xl px-5 py-12">{error}</p> : null}
       {!loading && !error && products.length === 0 ? (
-        <p className="mx-auto max-w-6xl px-5 py-12 text-muted">
-          The catalogue is empty. Studio team: sign in under Manage photos, open Products, and import the notebook list.
-        </p>
+        <p className="mx-auto max-w-6xl px-5 py-12 text-muted">We&apos;re preparing the catalogue—check back soon.</p>
       ) : null}
       {!loading && !error && products.length > 0 ? (
         <CatalogBoard
@@ -46,6 +45,7 @@ export default function Shop() {
           category={category}
           onCategory={select}
           shopFilters={shopFilters}
+          onClearFilters={() => setParams(writeShopSearchParams(category, emptyShopFilters()))}
           filterBar={<ShopFilterBar filters={shopFilters} onChange={setShopFilters} />}
         />
       ) : null}

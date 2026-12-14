@@ -40,6 +40,7 @@ export function Layout() {
     <SiteImages>
       <SiteCatalog>
       <CartProvider>
+      <div className="flex min-h-svh flex-col">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-bg focus:px-3 focus:py-2"
@@ -47,12 +48,13 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="content" tabIndex={-1}>
+      <main id="content" className="flex-1" tabIndex={-1}>
         <div key={outletKey} className={pageEnter ? "page-enter" : undefined}>
           <Outlet />
         </div>
       </main>
       <Footer />
+      </div>
       <WhatsAppButton />
       </CartProvider>
       </SiteCatalog>

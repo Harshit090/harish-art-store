@@ -1,5 +1,6 @@
 import { products as seedProducts } from "../../src/data/products.ts"
 import type { CatalogProduct } from "../../src/data/types.ts"
+import { resolveCatalogProducts } from "../../src/lib/catalog-kv.js"
 import { parseCatalog, productImageUrl, productObjectKey, publicProducts } from "../../src/lib/catalog.js"
 import type { Env } from "../env.ts"
 import { activePassword, isAdmin, loadAuth } from "./admin.js"
@@ -36,19 +37,21 @@ function mergeImages(products: CatalogProduct[], manifest: Record<string, ImageM
 }
 
 export async function readStore(env: Env): Promise<Store> {
-  const raw = await env.MEDIA?.get(catalogKey)
-  if (!raw) return { products: [], updatedAt: 0 }
-  try {
-    const data = JSON.parse(raw) as unknown
-    if (!data || typeof data !== "object") return { products: [], updatedAt: 0 }
-    const parsed = parseCatalog(data)
-    if ("error" in parsed) return { products: [], updatedAt: 0 }
-    const updatedAt = "updatedAt" in data && typeof data.updatedAt === "number" ? data.updatedAt : 0
-    const manifest = await imageManifest(env)
-    return { products: mergeImages(parsed.products, manifest), updatedAt }
-  } catch {
-    return { products: [], updatedAt: 0 }
+  const raw = (await env.MEDIA?.get(catalogKey)) ?? null
+  const products = resolveCatalogProducts(raw, seedFromNotebook)
+  let updatedAt = 0
+  if (raw) {
+    try {
+      const data = JSON.parse(raw) as unknown
+      if (data && typeof data === "object" && "updatedAt" in data && typeof data.updatedAt === "number") {
+        updatedAt = data.updatedAt
+      }
+    } catch {
+      updatedAt = 0
+    }
   }
+  const manifest = await imageManifest(env)
+  return { products: mergeImages(products, manifest), updatedAt }
 }
 
 async function writeStore(env: Env, products: CatalogProduct[]) {

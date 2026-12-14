@@ -11,6 +11,7 @@ import { shopGroups } from "../../data/shop-groups.ts"
 import { filterShopProducts, maxOrderQty, productInShopGroup, productOutOfStock, type ShopProductFilters } from "../../lib/catalog-filters.js"
 import { browseEase, browseSlideMs } from "../../lib/browse-motion.ts"
 import { ProductImage } from "./ProductImage.tsx"
+import { SoldOutBadge } from "./SoldOutBadge.tsx"
 
 export { shopGroups } from "../../data/shop-groups.ts"
 
@@ -50,12 +51,14 @@ export function CatalogBoard({
   onCategory,
   shopFilters,
   filterBar,
+  onClearFilters,
 }: {
   products: CatalogProduct[]
   category: string
   onCategory: (id: string) => void
   shopFilters: ShopProductFilters
   filterBar?: ReactNode
+  onClearFilters?: () => void
 }) {
   const reduced = useReducedMotion()
   const [panel, setPanel] = useState<Panel>(closedPanel())
@@ -71,6 +74,7 @@ export function CatalogBoard({
   const colsRef = useRef(cols)
   const navigate = useNavigate()
   const buyerProducts = useMemo(() => filterShopProducts(products, shopFilters), [products, shopFilters])
+  const filtersHideAll = products.length > 0 && buyerProducts.length === 0
 
   useEffect(() => {
     const apply = () => setCols(columns())
@@ -233,6 +237,16 @@ export function CatalogBoard({
   return (
     <div>
       {filterBar}
+      {filtersHideAll ? (
+        <p className="mx-auto max-w-6xl px-5 pt-10 text-center text-muted">
+          No gifts match these filters.{" "}
+          {onClearFilters ? (
+            <button type="button" className="underline underline-offset-4" onClick={onClearFilters}>
+              Clear filters
+            </button>
+          ) : null}
+        </p>
+      ) : null}
       <div className={`relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8 ${filterBar ? "mt-2 pt-4" : "pt-8"}`}>
         <span />
         <CategoryRail active={category} onSelect={select} />
@@ -388,20 +402,25 @@ function CatalogPage({
                     {row.map((item) => {
                       const open = item.id === panel.openId
                       const variant = item.variants?.[variants[item.id] ?? 0]
+                      const soldOut = productOutOfStock(item)
                       return (
                         <button
                           key={item.id}
                           type="button"
                           aria-expanded={open}
                           onClick={() => live && onPick(item, row)}
-                          className="overflow-hidden rounded-lg bg-bg text-left"
+                          className={`overflow-hidden rounded-lg bg-bg text-left ${soldOut ? "opacity-85" : ""}`}
                         >
-                          <ProductImage product={item} className="aspect-[4/3] w-full rounded-none" />
+                          <span className={`relative block ${soldOut ? "grayscale-[0.35]" : ""}`}>
+                            <ProductImage product={item} className="aspect-[4/3] w-full rounded-none" />
+                            {soldOut ? <SoldOutBadge className="absolute left-3 top-3" /> : null}
+                          </span>
                           <span className="block px-3.5 pb-4 pt-3">
                             <span className="block font-serif text-xl text-ink">{interestLabel(item)}</span>
                             <span className="mt-1 block text-sm text-muted">
                               {priceLabel(item, 1)}
                               {variant ? ` · ${variant.label}` : ""}
+                              {soldOut ? " · Sold out" : ""}
                             </span>
                           </span>
                         </button>
@@ -555,8 +574,9 @@ function StripFace({
 
   return (
     <div className="grid h-[200px] grid-cols-[minmax(140px,220px)_minmax(0,1fr)_minmax(150px,220px)] overflow-hidden rounded-lg bg-band">
-      <div className="relative h-full min-w-0 overflow-hidden">
+      <div className={`relative h-full min-w-0 overflow-hidden ${soldOut ? "grayscale-[0.35]" : ""}`}>
         <ProductImage product={product} className="h-full w-full rounded-none" />
+        {soldOut ? <SoldOutBadge className="absolute left-3 top-3 z-10" /> : null}
         {count > 1 ? (
           <>
             <button type="button" aria-label="Previous style" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-lg bg-bg px-2 py-1" onClick={() => step(-1)}>
