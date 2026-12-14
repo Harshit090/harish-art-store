@@ -71,7 +71,7 @@ export function CatalogBoard({
   const [grown, setGrown] = useState(true)
   const [glide, setGlide] = useState(false)
   const [cols, setCols] = useState(columns)
-  const { add: addToCart } = useCart()
+  const { addLine } = useCart()
   const [note, setNote] = useState("")
   const [enquiry, setEnquiry] = useState<CatalogProduct | null>(null)
   const [qty, setQty] = useState(1)
@@ -171,9 +171,20 @@ export function CatalogBoard({
   }
 
   function add(product: CatalogProduct) {
-    addToCart(qty)
-    const variant = product.variants?.[variants[product.id] ?? 0]?.label
-    setNote(`Added ${qty}${variant ? ` · ${variant}` : ""}`)
+    const variant = product.variants?.[variants[product.id] ?? 0]
+    addLine({
+      productId: product.id,
+      name: product.name,
+      variantId: variant?.id,
+      variantLabel: variant?.label,
+      qty,
+      purchaseMode: product.purchaseMode,
+      pricePaise: product.pricePaise,
+      imageUrl: product.imageUrl,
+      tone: product.tone,
+      edition: product.edition,
+    })
+    setNote(`Added ${qty}${variant?.label ? ` · ${variant.label}` : ""}`)
   }
 
   function buy(product: CatalogProduct) {
@@ -382,7 +393,7 @@ function CatalogPage({
                           onClick={() => live && onPick(item, row)}
                           className="overflow-hidden rounded-lg bg-bg text-left"
                         >
-                          <ProductImage product={item} className="aspect-[4/3] rounded-b-lg" />
+                          <ProductImage product={item} className="aspect-[4/3] w-full rounded-none" />
                           <span className="block px-3.5 pb-4 pt-3">
                             <span className="block font-serif text-xl text-ink">{interestLabel(item)}</span>
                             <span className="mt-1 block text-sm text-muted">
@@ -539,8 +550,8 @@ function StripFace({
 
   return (
     <div className="grid h-[200px] grid-cols-[minmax(140px,220px)_minmax(0,1fr)_minmax(150px,220px)] overflow-hidden rounded-lg bg-band">
-      <div className="relative h-full min-w-0">
-        <ProductImage product={product} className="h-full" />
+      <div className="relative h-full min-w-0 overflow-hidden">
+        <ProductImage product={product} className="h-full w-full rounded-none" />
         {count > 1 ? (
           <>
             <button type="button" aria-label="Previous style" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-lg bg-bg px-2 py-1" onClick={() => step(-1)}>

@@ -1,3 +1,4 @@
+import type { CartLine } from "./cart.ts"
 import { site } from "../data/site.ts"
 
 export function enquiryText(enquiry: {
@@ -23,4 +24,12 @@ export function enquiryText(enquiry: {
 
 export function whatsappHref(text: string) {
   return `https://wa.me/${site.whatsappE164}?text=${encodeURIComponent(text)}`
+}
+
+export function cartWhatsAppText(lines: CartLine[]) {
+  const rows = lines.map((line) => {
+    const variant = line.variantLabel ? ` (${line.variantLabel})` : ""
+    return `• ${line.name}${variant} × ${line.qty}`
+  })
+  return ["Hello Harish Collection, I'd like to order:", ...rows, "", "Please confirm availability and total."].join("\n")
 }
