@@ -13,10 +13,38 @@ function section(target: string) {
   return document.querySelector(target)
 }
 
+let moving = false
+
+export function pageScrollMoving() {
+  return moving
+}
+
+function easeInOut(t: number) {
+  return t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2
+}
+
 export function scrollPage(target: number | string) {
   if (typeof target === "string" && !section(target)) return
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   if (current) {
-    current.scrollTo(target, { immediate: true, offset: typeof target === "string" ? -64 : 0 })
+    if (typeof target !== "string" || reduce) {
+      moving = false
+      current.scrollTo(target, { immediate: true })
+      return
+    }
+    const node = section(target)
+    const distance = node ? Math.abs(node.getBoundingClientRect().top) : 0
+    const duration = Math.min(1.8, Math.max(0.9, distance / 2200))
+    moving = true
+    current.scrollTo(target, {
+      offset: 0,
+      duration,
+      lock: true,
+      easing: easeInOut,
+      onComplete: () => {
+        moving = false
+      },
+    })
     return
   }
   if (typeof target === "number") window.scrollTo(0, target)

@@ -9,6 +9,7 @@ import { HorizontalRail } from "../components/gallery/HorizontalRail.tsx"
 import { ScrollStory } from "../components/gallery/ScrollStory.tsx"
 import { ContactInfo } from "../components/home/ContactInfo.tsx"
 import { GiftCategories } from "../components/home/GiftCategories.tsx"
+import { HomeSections } from "../components/home/HomeSections.tsx"
 import { Hero } from "../components/home/Hero.tsx"
 import { OccasionTiles } from "../components/home/OccasionTiles.tsx"
 import { Placeholder } from "../components/ui/Placeholder.tsx"
@@ -40,6 +41,7 @@ export default function Home() {
           },
         }}
       />
+      <HomeSections />
       <Hero />
       <GiftCategories />
       <ScrollStory scenes={occasionStory} label="Occasion" />
@@ -62,7 +64,7 @@ export default function Home() {
         <h2 className="font-serif text-5xl">Notes from people</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {testimonials.map((note) => (
-            <blockquote key={note.id} className="bg-band p-6">
+            <blockquote key={note.id} className="rounded-card bg-band p-6">
               <p className="font-serif text-2xl">{note.quote}</p>
               <footer className="mt-4 text-sm text-muted">{note.name}</footer>
             </blockquote>

@@ -19,14 +19,14 @@ export function ContactInfo() {
       <p className="text-xs uppercase tracking-[0.22em] text-copper">Visit or contact us</p>
       <h2 className="mt-3 font-serif text-5xl text-ink md:text-6xl">Find Harish Collection.</h2>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
-        <article className="bg-band p-6">
+        <article className="rounded-card bg-band p-6">
           <h3 className="font-serif text-2xl">Address</h3>
           <p className="mt-3 text-muted">{site.address}</p>
           <a className="mt-4 inline-flex underline underline-offset-4" href={site.mapsUrl} target="_blank" rel="noreferrer">
             Open in Maps
           </a>
         </article>
-        <article className="bg-band p-6">
+        <article className="rounded-card bg-band p-6">
           <h3 className="font-serif text-2xl">Phone</h3>
           <a className="mt-3 block" href={`tel:+91${site.phone}`}>
             {site.phoneDisplay}
@@ -35,7 +35,7 @@ export function ContactInfo() {
             WhatsApp
           </a>
         </article>
-        <article className="bg-band p-6">
+        <article className="rounded-card bg-band p-6">
           <h3 className="font-serif text-2xl">Email</h3>
           <p className="mt-3 break-all">{site.email}</p>
           <button type="button" className="mt-4 underline underline-offset-4" onClick={() => void copy()}>

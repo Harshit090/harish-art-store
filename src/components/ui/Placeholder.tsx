@@ -24,9 +24,10 @@ export function Placeholder({
 }) {
   const images = useSiteImages()
   const url = slot ? images[slot] : undefined
-  if (url) return <img src={url} alt={alt ?? label} className={`h-full w-full object-cover ${className}`} />
+  const frame = /\brounded-/.test(className) ? className : `rounded-media ${className}`
+  if (url) return <img src={url} alt={alt ?? label} className={`h-full w-full object-cover ${frame}`} />
   return (
-    <div className={`grid place-items-center gap-1 p-4 text-center ${tones[tone]} ${className}`} aria-hidden="true">
+    <div className={`grid place-items-center gap-1 p-4 text-center ${tones[tone]} ${frame}`} aria-hidden="true">
       <span className="font-serif text-xl leading-tight">{label}</span>
       <span className="text-[0.65rem] uppercase tracking-[0.18em] opacity-70">Placeholder</span>
     </div>

@@ -43,7 +43,7 @@ export function ParallaxDrift({
       {items.map((item, index) => (
         <article key={item.id} className={index % 3 === 0 ? "md:col-span-2" : ""}>
           <h2 className="relative z-10 mb-3 font-serif text-3xl">{item.title}</h2>
-          <button type="button" className="block w-full overflow-hidden text-left" onClick={() => onSelect?.(item.id)}>
+          <button type="button" className="block w-full overflow-hidden rounded-media text-left" onClick={() => onSelect?.(item.id)}>
             <div data-parallax data-speed={String(speed)}>
               <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className={`origin-center scale-110 ${index % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/5]"}`} />
             </div>

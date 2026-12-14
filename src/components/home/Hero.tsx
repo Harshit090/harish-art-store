@@ -20,8 +20,8 @@ export function Hero() {
         </div>
       </div>
       <div className="relative">
-        <div className="absolute bottom-0 left-0 h-2/3 w-2/3 -translate-x-4 translate-y-4 rounded-[1.5rem] bg-tan" aria-hidden="true" />
-        <Placeholder slot="hero" label="Store interior" alt="The Harish Collection studio" tone="sage" className="relative aspect-[4/5] rounded-[1.5rem]" />
+        <div className="absolute bottom-0 left-0 h-2/3 w-2/3 -translate-x-4 translate-y-4 rounded-media bg-tan" aria-hidden="true" />
+        <Placeholder slot="hero" label="Store interior" alt="The Harish Collection studio" tone="sage" className="relative aspect-[4/5]" />
       </div>
     </section>
   )

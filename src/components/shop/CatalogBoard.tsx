@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type TransitionEvent } fr
 import { useNavigate } from "react-router-dom"
 import type { CatalogProduct, Tone } from "../../data/types.ts"
 import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
+import { useCart } from "./cart-context.tsx"
 import { interestLabel, isEnquiryOccasion } from "../../lib/enquiry.ts"
 import { inr } from "../../lib/format.ts"
 import { afterClose, closedPanel, pickProduct, type Panel } from "../../lib/catalog-motion.js"
@@ -70,7 +71,7 @@ export function CatalogBoard({
   const [grown, setGrown] = useState(true)
   const [glide, setGlide] = useState(false)
   const [cols, setCols] = useState(columns)
-  const [tray, setTray] = useState(0)
+  const { add: addToCart } = useCart()
   const [note, setNote] = useState("")
   const [enquiry, setEnquiry] = useState<CatalogProduct | null>(null)
   const [qty, setQty] = useState(1)
@@ -170,8 +171,7 @@ export function CatalogBoard({
   }
 
   function add(product: CatalogProduct) {
-    // shortcut: count stays on this page, add a cart page when these lines should survive leaving /shop
-    setTray((count) => count + qty)
+    addToCart(qty)
     const variant = product.variants?.[variants[product.id] ?? 0]?.label
     setNote(`Added ${qty}${variant ? ` · ${variant}` : ""}`)
   }
@@ -187,6 +187,19 @@ export function CatalogBoard({
 
   const index = Math.max(0, shopGroups.findIndex((item) => item.id === category))
   const pageCount = shopGroups.length
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [frameHeight, setFrameHeight] = useState<number | null>(null)
+
+  useLayoutEffect(() => {
+    const track = trackRef.current
+    const page = track?.querySelector<HTMLElement>(`[data-category="${category}"]`)
+    if (!page) return
+    const apply = () => setFrameHeight(page.offsetHeight)
+    apply()
+    const observer = new ResizeObserver(apply)
+    observer.observe(page)
+    return () => observer.disconnect()
+  }, [category, products, cols])
 
   const pageProps = {
     products,
@@ -209,11 +222,12 @@ export function CatalogBoard({
       <div className="relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-5 pt-8 md:px-8">
         <span />
         <CategoryRail active={category} onSelect={select} />
-        <p className="justify-self-end text-sm text-muted">{tray === 0 ? "Tray empty" : `${tray} in the tray`}</p>
+        <span />
       </div>
-      <div className="-mt-20 overflow-x-hidden">
+      <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
         <div
-          className="flex"
+          ref={trackRef}
+          className="flex items-start"
           style={{
             width: `${pageCount * 100}%`,
             transform: `translateX(-${index * (100 / pageCount)}%)`,
@@ -328,7 +342,7 @@ function CatalogPage({
   const lead = list[0]
   const rows = rowsOf(list, cols)
   return (
-    <section className="shrink-0" style={{ width }}>
+    <section data-category={categoryId} className="shrink-0 self-start" style={{ width }}>
       {lead && group ? (
         <div
           style={{

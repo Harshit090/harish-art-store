@@ -60,7 +60,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
   const widget = useRef<string | null>(null)
   const pending = useRef<((token: string) => void) | null>(null)
   const ink = tone === "inverse" ? "text-bg" : "text-ink"
-  const button = tone === "inverse" ? "bg-bg text-emerald-700" : "bg-emerald-700 text-bg hover:bg-emerald-500"
+  const button = tone === "inverse" ? "rounded-control bg-bg text-emerald-700" : "rounded-control bg-emerald-700 text-bg hover:bg-emerald-500"
 
   useEffect(() => {
     if (preset) return
@@ -187,7 +187,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
                   type="button"
                   aria-pressed={occasion === item.id}
                   onClick={() => choose(item.id)}
-                  className={`min-h-24 bg-bg px-4 py-5 text-left font-serif text-2xl text-ink ${occasion === item.id ? "ring-2 ring-copper" : ""}`}
+                  className={`min-h-24 rounded-card bg-bg px-4 py-5 text-left font-serif text-2xl text-ink ${occasion === item.id ? "ring-2 ring-copper" : ""}`}
                 >
                   {item.label}
                 </button>
@@ -208,7 +208,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
                   type="button"
                   aria-pressed={interests.includes(chip)}
                   onClick={() => toggle(chip)}
-                  className={`bg-bg px-4 py-2 text-ink ${interests.includes(chip) ? "ring-2 ring-copper" : ""}`}
+                  className={`rounded-control bg-bg px-4 py-2 text-ink ${interests.includes(chip) ? "ring-2 ring-copper" : ""}`}
                 >
                   {chip}
                 </button>
@@ -217,7 +217,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
             <p className="mt-8 text-sm uppercase tracking-[0.16em]">Budget</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {budgets.map((item) => (
-                <button key={item} type="button" aria-pressed={budget === item} onClick={() => setBudget(item)} className={`bg-bg px-4 py-2 text-ink ${budget === item ? "ring-2 ring-copper" : ""}`}>
+                <button key={item} type="button" aria-pressed={budget === item} onClick={() => setBudget(item)} className={`rounded-control bg-bg px-4 py-2 text-ink ${budget === item ? "ring-2 ring-copper" : ""}`}>
                   {item}
                 </button>
               ))}
@@ -225,7 +225,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
             <p className="mt-8 text-sm uppercase tracking-[0.16em]">Needed by</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {timelines.map((item) => (
-                <button key={item} type="button" aria-pressed={timeline === item} onClick={() => setTimeline(item)} className={`bg-bg px-4 py-2 text-ink ${timeline === item ? "ring-2 ring-copper" : ""}`}>
+                <button key={item} type="button" aria-pressed={timeline === item} onClick={() => setTimeline(item)} className={`rounded-control bg-bg px-4 py-2 text-ink ${timeline === item ? "ring-2 ring-copper" : ""}`}>
                   {item}
                 </button>
               ))}
@@ -251,7 +251,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
             <label htmlFor="phone" className="mt-6 block text-sm">
               WhatsApp mobile
             </label>
-            <div className="mt-2 flex max-w-sm bg-bg text-ink">
+            <div className="mt-2 flex max-w-sm overflow-hidden rounded-control bg-bg text-ink">
               <span className="grid place-items-center px-3">+91</span>
               <input
                 id="phone"

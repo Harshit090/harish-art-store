@@ -5,6 +5,9 @@
 :root {
   --ease: cubic-bezier(0.5, 0, 0, 1);
   --move: 700ms;
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-media: 1.5rem;
   --bg-rgb: 247 245 240;
   --band-rgb: 237 232 225;
   --ink-rgb: 15 42 34;
@@ -81,10 +84,6 @@ dialog::backdrop {
   animation: fade-in var(--move) var(--ease);
 }
 
-.section-arrive {
-  animation: section-arrive 1100ms var(--ease);
-}
-
 .ease-move {
   transition: transform var(--move) var(--ease);
 }
@@ -113,17 +112,6 @@ dialog::backdrop {
   }
 }
 
-@keyframes section-arrive {
-  from {
-    opacity: 0.55;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   a,
   button {
@@ -133,7 +121,6 @@ dialog::backdrop {
   .page-enter,
   .animate-step,
   .fade-enter,
-  .section-arrive,
   dialog,
   dialog::backdrop {
     animation: none;

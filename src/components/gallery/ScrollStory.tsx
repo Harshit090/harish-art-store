@@ -23,7 +23,7 @@ function SceneBody({ scene }: { scene: Scene }) {
           </Link>
         ) : null}
       </div>
-      <Placeholder slot={scene.slot} label={scene.imageLabel} alt={scene.alt} tone={scene.tone} className="min-h-[34svh] md:min-h-0" />
+      <Placeholder slot={scene.slot} label={scene.imageLabel} alt={scene.alt} tone={scene.tone} className="min-h-[34svh] rounded-none md:min-h-0" />
     </>
   )
 }

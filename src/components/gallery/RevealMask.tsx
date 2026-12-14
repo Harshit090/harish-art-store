@@ -15,7 +15,7 @@ export function RevealMask({
       {items.map((item) => (
         <article key={item.id}>
           <h2 className="relative z-10 mb-3 font-serif text-3xl">{item.title}</h2>
-          <button type="button" className="block w-full overflow-hidden text-left" onClick={() => onSelect?.(item.id)}>
+          <button type="button" className="block w-full overflow-hidden rounded-media text-left" onClick={() => onSelect?.(item.id)}>
             <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[16/9]" />
           </button>
         </article>

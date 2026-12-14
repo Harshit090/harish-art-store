@@ -50,7 +50,7 @@ export function HorizontalRail({
           {items.map((item) => {
             const card = (
               <>
-                <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[4/5]" />
+                <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[4/5] overflow-hidden" />
                 <h3 className="mt-3 font-serif text-2xl">{item.title}</h3>
               </>
             )

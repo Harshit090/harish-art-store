@@ -23,6 +23,12 @@ export default {
         serif: ["Fraunces", "Georgia", "serif"],
         sans: ["DM Sans", "sans-serif"],
       },
+      borderRadius: {
+        lg: "var(--radius-control)",
+        control: "var(--radius-control)",
+        card: "var(--radius-card)",
+        media: "var(--radius-media)",
+      },
     },
   },
   plugins: [],
