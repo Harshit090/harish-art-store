@@ -45,6 +45,7 @@ export type ShopProductFilters = {
 }
 
 export function emptyShopFilters(): ShopProductFilters
+export function shopFiltersActive(filters: ShopProductFilters): boolean
 export function filterShopProducts(
   products: CatalogProduct[],
   filters: ShopProductFilters,

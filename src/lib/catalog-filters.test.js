@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { filterAdminProducts, filterShopProducts, productOutOfStock } from "./catalog-filters.js"
+import { emptyShopFilters, filterAdminProducts, filterShopProducts, productOutOfStock, shopFiltersActive } from "./catalog-filters.js"
 
 const base = {
   id: "sunset-print",
@@ -73,4 +73,10 @@ test("productOutOfStock only when stockQty is zero", () => {
   assert.equal(productOutOfStock({ ...base, stockQty: 0 }), true)
   assert.equal(productOutOfStock({ ...base, stockQty: 3 }), false)
   assert.equal(productOutOfStock(base), false)
+})
+
+test("shopFiltersActive detects non-default shop filters", () => {
+  assert.equal(shopFiltersActive(emptyShopFilters()), false)
+  assert.equal(shopFiltersActive({ ...emptyShopFilters(), q: "frame" }), true)
+  assert.equal(shopFiltersActive({ ...emptyShopFilters(), inStockOnly: true }), true)
 })

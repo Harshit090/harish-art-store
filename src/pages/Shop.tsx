@@ -1,7 +1,6 @@
 import { useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
 import { CatalogBoard } from "../components/shop/CatalogBoard.tsx"
-import { ShopFilterBar } from "../components/shop/ShopFilterBar.tsx"
 import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { shopGroups } from "../data/shop-groups.ts"
 import { emptyShopFilters } from "../lib/catalog-filters.js"
@@ -45,8 +44,8 @@ export default function Shop() {
           category={category}
           onCategory={select}
           shopFilters={shopFilters}
+          onShopFiltersChange={setShopFilters}
           onClearFilters={() => setParams(writeShopSearchParams(category, emptyShopFilters()))}
-          filterBar={<ShopFilterBar filters={shopFilters} onChange={setShopFilters} />}
         />
       ) : null}
     </>

@@ -31,6 +31,20 @@
   --tan: rgb(var(--tan-rgb));
   --sage: rgb(var(--sage-rgb));
   --muted: rgb(var(--muted-rgb));
+
+  --shop-morph-open-dur: 350ms;
+  --shop-morph-close-dur: 250ms;
+  --shop-morph-ease: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --shop-morph-close-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shop-morph-r-closed: 1.25rem;
+  --shop-morph-fade-dur: 200ms;
+  --shop-morph-slide: 28px;
+  --shop-morph-scale: 0.97;
+  --shop-morph-blur: 2px;
+
+  --shop-filter-drop-dur: var(--shop-morph-open-dur);
+  --shop-filter-drop-ease: var(--shop-morph-ease);
+  --shop-filter-drop-close: var(--shop-morph-close-ease);
 }
 
 body {
@@ -154,6 +168,80 @@ dialog::backdrop {
   animation: studio-view-enter 420ms var(--ease);
 }
 
+/* Shop filters: panel below category bar (Transitions.dev-style shell + content) */
+.shop-filter-cluster:has(.shop-filter-drop[data-open="true"]) {
+  z-index: 50;
+}
+
+.shop-filter-cog svg {
+  transition: transform var(--shop-morph-open-dur) var(--shop-morph-close-ease);
+}
+
+.shop-filter-cog-open svg {
+  transform: rotate(45deg);
+}
+
+.shop-filter-drop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  margin-top: 0.75rem;
+  width: var(--shop-filter-open-w, min(32rem, calc(100vw - 2.5rem)));
+  height: 0;
+  max-height: min(85vh, 36rem);
+  overflow: hidden;
+  pointer-events: none;
+  transition: height var(--shop-morph-close-dur) var(--shop-morph-close-ease);
+}
+
+.shop-filter-drop[data-open="true"] {
+  height: var(--shop-filter-open-h, 18rem);
+  pointer-events: auto;
+  transition: height var(--shop-morph-open-dur) var(--shop-morph-ease);
+}
+
+.shop-filter-drop-inner {
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  border-radius: var(--shop-morph-r-closed);
+  transform: scale(var(--shop-morph-scale));
+  transform-origin: top right;
+  transition:
+    border-radius var(--shop-morph-close-dur) var(--shop-morph-close-ease),
+    transform var(--shop-morph-close-dur) var(--shop-morph-close-ease);
+}
+
+.shop-filter-drop[data-open="true"] .shop-filter-drop-inner {
+  border-radius: var(--radius-card);
+  transform: scale(1);
+  transition:
+    border-radius var(--shop-morph-open-dur) var(--shop-morph-ease),
+    transform var(--shop-morph-open-dur) var(--shop-morph-ease);
+}
+
+.shop-filter-drop-content {
+  opacity: 0;
+  transform: translateX(var(--shop-morph-slide)) scale(var(--shop-morph-scale));
+  filter: blur(var(--shop-morph-blur));
+  pointer-events: none;
+  transition:
+    opacity var(--shop-morph-fade-dur) var(--shop-morph-close-ease),
+    transform var(--shop-morph-open-dur) var(--shop-morph-close-ease),
+    filter var(--shop-morph-fade-dur) var(--shop-morph-close-ease);
+}
+
+.shop-filter-drop[data-open="true"] .shop-filter-drop-content {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+  transition:
+    opacity var(--shop-morph-fade-dur) var(--shop-morph-ease) 60ms,
+    transform var(--shop-morph-open-dur) var(--shop-morph-ease),
+    filter var(--shop-morph-fade-dur) var(--shop-morph-ease) 60ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a,
   button {
@@ -172,5 +260,23 @@ dialog::backdrop {
   .ease-move,
   .ease-bar {
     transition: none;
+  }
+
+  .shop-filter-drop,
+  .shop-filter-drop-inner,
+  .shop-filter-drop-content,
+  .shop-filter-cog svg {
+    transition: none !important;
+  }
+
+  .shop-filter-drop[data-open="true"] {
+    height: var(--shop-filter-open-h, 18rem);
+  }
+
+  .shop-filter-drop[data-open="true"] .shop-filter-drop-inner,
+  .shop-filter-drop[data-open="true"] .shop-filter-drop-content {
+    transform: none;
+    filter: none;
+    opacity: 1;
   }
 }

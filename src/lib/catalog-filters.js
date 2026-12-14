@@ -86,6 +86,17 @@ export function emptyShopFilters() {
   }
 }
 
+export function shopFiltersActive(filters) {
+  const base = emptyShopFilters()
+  if (filters.q.trim()) return true
+  if (filters.occasion) return true
+  if (filters.price !== base.price) return true
+  if (filters.maxPricePaise != null) return true
+  if (filters.inStockOnly) return true
+  if (filters.searchAllCategories) return true
+  return false
+}
+
 export function filterShopProducts(products, filters, options) {
   return products.filter((product) => {
     if (!matchesSearch(product, filters.q)) return false

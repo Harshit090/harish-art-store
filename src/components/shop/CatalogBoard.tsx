@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type TransitionEvent } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TransitionEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import type { CatalogProduct, Tone } from "../../data/types.ts"
 import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
@@ -11,6 +11,7 @@ import { shopGroups } from "../../data/shop-groups.ts"
 import { filterShopProducts, maxOrderQty, productInShopGroup, productOutOfStock, type ShopProductFilters } from "../../lib/catalog-filters.js"
 import { browseEase, browseSlideMs } from "../../lib/browse-motion.ts"
 import { ProductImage } from "./ProductImage.tsx"
+import { ShopFilterMenu } from "./ShopFilterMenu.tsx"
 import { SoldOutBadge } from "./SoldOutBadge.tsx"
 
 export { shopGroups } from "../../data/shop-groups.ts"
@@ -50,14 +51,14 @@ export function CatalogBoard({
   category,
   onCategory,
   shopFilters,
-  filterBar,
+  onShopFiltersChange,
   onClearFilters,
 }: {
   products: CatalogProduct[]
   category: string
   onCategory: (id: string) => void
   shopFilters: ShopProductFilters
-  filterBar?: ReactNode
+  onShopFiltersChange: (next: ShopProductFilters) => void
   onClearFilters?: () => void
 }) {
   const reduced = useReducedMotion()
@@ -232,13 +233,18 @@ export function CatalogBoard({
     onSlideEnd,
   }
 
-  const tuck = filterBar ? "-mt-10" : "-mt-20"
-
   return (
     <div>
-      {filterBar}
+      <div className="relative z-40 flex justify-center px-5 pt-8 md:px-8">
+        <ShopFilterMenu
+          toolbar={<CategoryRail active={category} onSelect={select} />}
+          filters={shopFilters}
+          onChange={onShopFiltersChange}
+          onClear={onClearFilters}
+        />
+      </div>
       {filtersHideAll ? (
-        <p className="mx-auto max-w-6xl px-5 pt-10 text-center text-muted">
+        <p className="mx-auto max-w-6xl px-5 pb-2 pt-2 text-center text-muted">
           No gifts match these filters.{" "}
           {onClearFilters ? (
             <button type="button" className="underline underline-offset-4" onClick={onClearFilters}>
@@ -247,12 +253,7 @@ export function CatalogBoard({
           ) : null}
         </p>
       ) : null}
-      <div className={`relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8 ${filterBar ? "mt-2 pt-4" : "pt-8"}`}>
-        <span />
-        <CategoryRail active={category} onSelect={select} />
-        <span />
-      </div>
-      <div className={`${tuck} overflow-hidden`} style={frameHeight != null ? { height: frameHeight } : undefined}>
+      <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
         <div
           ref={trackRef}
           className="flex items-start"
