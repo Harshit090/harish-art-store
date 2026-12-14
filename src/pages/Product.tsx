@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
 import { site } from "../data/site.ts"
+import { productOutOfStock } from "../lib/catalog-filters.js"
 import { interestLabel, isEnquiryOccasion } from "../lib/enquiry.ts"
 import { useSiteCatalog } from "../components/site-catalog.tsx"
 import { ContactFlow } from "../components/contact/ContactFlow.tsx"

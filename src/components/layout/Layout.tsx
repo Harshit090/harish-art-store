@@ -1,8 +1,9 @@
-import { useEffect } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import { Outlet, useLocation } from "react-router-dom"
 import { SiteCatalog } from "../site-catalog.tsx"
 import { SiteImages } from "../site-images.tsx"
 import { scrollPage, useLenis } from "../../hooks/useLenis.ts"
+import { layoutOutletKey, shouldPageEnter } from "../../lib/route-transition.ts"
 import { CartProvider } from "../shop/cart-context.tsx"
 import { Footer } from "./Footer.tsx"
 import { Header } from "./Header.tsx"
@@ -11,6 +12,13 @@ import { WhatsAppButton } from "./WhatsAppButton.tsx"
 export function Layout() {
   useLenis()
   const { pathname, hash } = useLocation()
+  const outletKey = layoutOutletKey(pathname)
+  const prevPath = useRef(pathname)
+  const pageEnter = prevPath.current !== pathname && shouldPageEnter(pathname, prevPath.current)
+
+  useLayoutEffect(() => {
+    prevPath.current = pathname
+  }, [pathname])
 
   useEffect(() => {
     let frame = 0
@@ -40,7 +48,7 @@ export function Layout() {
       </a>
       <Header />
       <main id="content" tabIndex={-1}>
-        <div key={pathname} className="page-enter">
+        <div key={outletKey} className={pageEnter ? "page-enter" : undefined}>
           <Outlet />
         </div>
       </main>
