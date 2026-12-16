@@ -6,7 +6,7 @@ export function Hero() {
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
       <div>
         <p className="text-xs uppercase tracking-[0.22em] text-copper">Thoughtful gifts, made memorable</p>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05] text-ink md:text-7xl">A little something for every big feeling.</h1>
+        <h1 className="mt-4 font-serif text-4xl leading-[1.05] text-ink sm:text-5xl md:text-7xl">A little something for every big feeling.</h1>
         <p className="mt-6 max-w-md text-lg text-muted">
           Discover customised photo frames, keychains, perfumes, personalized gifts, home and lifestyle gifts, occasion gifts, wallpapers, and posters at Harish Collection.
         </p>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import type { GalleryItem } from "../../data/types.ts"
-import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
+import { useSimpleScrollLayout } from "../../hooks/useSimpleScrollLayout.ts"
 import { Placeholder } from "../ui/Placeholder.tsx"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -17,11 +17,11 @@ export function StackedCards({
   speed?: number
   variant?: "default" | "loose"
 }) {
-  const reduced = useReducedMotion()
+  const simple = useSimpleScrollLayout()
   const root = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
-    if (reduced) return
+    if (simple) return
     const el = root.current
     if (!el) return
     const ctx = gsap.context(() => {
@@ -35,7 +35,7 @@ export function StackedCards({
       })
     }, el)
     return () => ctx.revert()
-  }, [reduced, items, speed])
+  }, [simple, items, speed])
 
   return (
     <div ref={root} className={`mx-auto max-w-3xl px-5 ${variant === "loose" ? "space-y-16" : ""}`}>
@@ -46,7 +46,7 @@ export function StackedCards({
             <Placeholder slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className="aspect-[4/5]" />
           </>
         )
-        const className = reduced ? "mb-8 block" : "site-sticky-gallery-card mb-8 block bg-bg"
+        const className = simple ? "mb-8 block" : "site-sticky-gallery-card mb-8 block bg-bg"
         return item.href ? (
           <Link key={item.id} to={item.href} data-card className={className}>
             {body}

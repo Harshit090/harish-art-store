@@ -29,7 +29,15 @@ export function SiteCatalog({ children }: { children: ReactNode }) {
     let gone = false
     setLoading(true)
     fetch("/api/products")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Could not load the catalogue."))))
+      .then(async (res) => {
+        const text = await res.text()
+        if (!res.ok) throw new Error("Could not load the catalogue.")
+        try {
+          return JSON.parse(text) as unknown
+        } catch {
+          throw new Error("Could not load the catalogue. Use npm run preview:prod or npm run pages for a local shop.")
+        }
+      })
       .then((data: unknown) => {
         if (gone) return
         if (!data || typeof data !== "object" || !("products" in data) || !Array.isArray((data as { products: unknown }).products)) {

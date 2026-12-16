@@ -208,7 +208,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
                   type="button"
                   aria-pressed={interests.includes(chip)}
                   onClick={() => toggle(chip)}
-                  className={`rounded-control bg-bg px-4 py-2 text-ink ${interests.includes(chip) ? "ring-2 ring-copper" : ""}`}
+                  className={`min-h-11 rounded-control bg-bg px-4 py-2.5 text-ink ${interests.includes(chip) ? "ring-2 ring-copper" : ""}`}
                 >
                   {chip}
                 </button>
@@ -217,7 +217,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
             <p className="mt-8 text-sm uppercase tracking-[0.16em]">Budget</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {budgets.map((item) => (
-                <button key={item} type="button" aria-pressed={budget === item} onClick={() => setBudget(item)} className={`rounded-control bg-bg px-4 py-2 text-ink ${budget === item ? "ring-2 ring-copper" : ""}`}>
+                <button key={item} type="button" aria-pressed={budget === item} onClick={() => setBudget(item)} className={`min-h-11 rounded-control bg-bg px-4 py-2.5 text-ink ${budget === item ? "ring-2 ring-copper" : ""}`}>
                   {item}
                 </button>
               ))}
@@ -225,7 +225,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
             <p className="mt-8 text-sm uppercase tracking-[0.16em]">Needed by</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {timelines.map((item) => (
-                <button key={item} type="button" aria-pressed={timeline === item} onClick={() => setTimeline(item)} className={`rounded-control bg-bg px-4 py-2 text-ink ${timeline === item ? "ring-2 ring-copper" : ""}`}>
+                <button key={item} type="button" aria-pressed={timeline === item} onClick={() => setTimeline(item)} className={`min-h-11 rounded-control bg-bg px-4 py-2.5 text-ink ${timeline === item ? "ring-2 ring-copper" : ""}`}>
                   {item}
                 </button>
               ))}
@@ -260,7 +260,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
                 autoComplete="tel"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
-                className="w-full bg-transparent px-3 py-3"
+                className="min-h-11 w-full bg-transparent px-3 py-3"
                 required
               />
             </div>

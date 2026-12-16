@@ -4,7 +4,7 @@ import type { Tone } from "../../data/types.ts"
 import { splitMediaFrameClass } from "../../lib/media-frame.ts"
 import { SlotImageEditor } from "../admin/SlotImageEditor.tsx"
 import { useImageEdit } from "../admin/ImageEditContext.tsx"
-import { useSiteImages } from "../site-images.tsx"
+import { scheduleScrollTriggerRefresh, useSiteImages } from "../site-images.tsx"
 
 const tones: Record<Tone, string> = {
   tan: "bg-tan text-ink",
@@ -38,7 +38,15 @@ export function Placeholder({
   const innerFrame = editable ? "rounded-none" : frame
   let inner: ReactNode
   if (url) {
-    inner = <img src={url} alt={alt ?? label} className={`h-full w-full object-cover ${innerFrame}`} />
+    inner = (
+      <img
+        src={url}
+        alt={alt ?? label}
+        className={`h-full w-full object-cover ${innerFrame}`}
+        onLoad={scheduleScrollTriggerRefresh}
+        onError={scheduleScrollTriggerRefresh}
+      />
+    )
   } else if (variant === "thumb") {
     inner = (
       <div className={`grid h-full w-full place-items-center p-2 text-center ${tones[tone]} ${innerFrame}`} aria-hidden={!alt}>

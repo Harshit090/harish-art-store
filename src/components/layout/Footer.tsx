@@ -4,7 +4,7 @@ import { site } from "../../data/site.ts"
 
 export function Footer() {
   return (
-    <footer className="bg-emerald-900 px-5 py-14 pr-20 text-bg sm:pr-24">
+    <footer className="site-safe-bottom bg-emerald-900 px-5 py-14 pr-20 text-bg sm:pr-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-serif text-3xl">

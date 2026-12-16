@@ -6,22 +6,29 @@ import { handleMedia } from "./server/media-dev.ts"
 import { products } from "./src/data/products.ts"
 import { site } from "./src/data/site.ts"
 
+function attachLocalApi(middlewares: { use: (fn: (req: import("node:http").IncomingMessage, res: import("node:http").ServerResponse, next: () => void) => void) => void }) {
+  middlewares.use((req, res, next) => {
+    handleMedia(req, res)
+      .then((handled) => {
+        if (!handled) next()
+      })
+      .catch(() => {
+        if (res.headersSent) return
+        res.statusCode = 500
+        res.setHeader("content-type", "application/json; charset=utf-8")
+        res.end(JSON.stringify({ error: "Could not save the image." }))
+      })
+  })
+}
+
 function mediaDev(): Plugin {
   return {
     name: "media-dev",
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        handleMedia(req, res)
-          .then((handled) => {
-            if (!handled) next()
-          })
-          .catch(() => {
-            if (res.headersSent) return
-            res.statusCode = 500
-            res.setHeader("content-type", "application/json; charset=utf-8")
-            res.end(JSON.stringify({ error: "Could not save the image." }))
-          })
-      })
+      attachLocalApi(server.middlewares)
+    },
+    configurePreviewServer(server) {
+      attachLocalApi(server.middlewares)
     },
   }
 }

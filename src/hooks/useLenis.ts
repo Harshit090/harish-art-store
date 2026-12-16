@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Lenis from "lenis"
+import { rootScroller } from "../lib/root-scroller.ts"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -67,14 +68,37 @@ export function useLenis() {
   useLayoutEffect(() => {
     const lenis = new Lenis({ lerp: 0.12, autoRaf: false })
     current = lenis
-    lenis.on("scroll", () => ScrollTrigger.update())
+
+    ScrollTrigger.defaults({ scroller: rootScroller })
+
+    ScrollTrigger.scrollerProxy(rootScroller, {
+      scrollTop(value?: number) {
+        if (typeof value === "number") {
+          lenis.scrollTo(value, { immediate: true })
+        }
+        return lenis.scroll
+      },
+      getBoundingClientRect() {
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }
+      },
+      pinType: "transform",
+    })
+
+    const onRefresh = () => lenis.resize()
+    ScrollTrigger.addEventListener("refresh", onRefresh)
+
+    lenis.on("scroll", ScrollTrigger.update)
     const tick = (time: number) => {
       lenis.raf(time * 1000)
     }
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
     ScrollTrigger.refresh()
+
     return () => {
+      ScrollTrigger.removeEventListener("refresh", onRefresh)
+      ScrollTrigger.scrollerProxy(rootScroller, {})
+      ScrollTrigger.defaults({ scroller: undefined })
       gsap.ticker.remove(tick)
       lenis.destroy()
       if (current === lenis) current = null

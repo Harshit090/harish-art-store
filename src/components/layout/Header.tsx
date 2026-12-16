@@ -12,8 +12,8 @@ export function Header() {
   }, [location.pathname, location.hash])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-bg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <header className="site-safe-top sticky top-0 z-40 border-b border-ink/10 bg-bg">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 md:gap-4 md:px-5">
         <Link to="/" className="font-serif text-xl tracking-tight text-ink">
           Harish Art Store<span className="text-copper">.</span>
         </Link>
@@ -22,7 +22,7 @@ export function Header() {
           <CartMenu />
           <button
             type="button"
-            className="md:hidden"
+            className="min-h-11 min-w-11 px-2 text-sm md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}

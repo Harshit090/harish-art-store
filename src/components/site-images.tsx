@@ -1,6 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { useLocation } from "react-router-dom"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { isStudioRoute } from "../lib/route-transition.ts"
+
+let refreshTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Debounced layout refresh after images or async content change scroll height. */
+export function scheduleScrollTriggerRefresh() {
+  if (refreshTimer) clearTimeout(refreshTimer)
+  refreshTimer = setTimeout(() => {
+    refreshTimer = undefined
+    requestAnimationFrame(() => ScrollTrigger.refresh())
+  }, 80)
+}
 
 function asMap(data: unknown) {
   if (!data || typeof data !== "object") return {}
@@ -42,6 +54,11 @@ export function SiteImages({ children }: { children: ReactNode }) {
       gone = true
     }
   }, [pathname])
+
+  useEffect(() => {
+    if (!Object.keys(images).length) return
+    scheduleScrollTriggerRefresh()
+  }, [images])
 
   return (
     <RefreshImages.Provider value={refresh}>

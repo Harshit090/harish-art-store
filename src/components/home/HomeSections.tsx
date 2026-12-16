@@ -56,8 +56,8 @@ export function HomeSections() {
   }
 
   return (
-    <div className="sticky top-16 z-30 flex justify-center px-5 py-3">
-      <div className="relative flex gap-1 rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl">
+    <div className="sticky top-16 z-30 flex justify-center px-3 py-2 md:px-5 md:py-3">
+      <div className="relative flex max-w-full gap-1 overflow-x-auto rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span
           aria-hidden="true"
           className="absolute bottom-1 top-1 rounded-full bg-bg/70 backdrop-blur-xl"
@@ -76,7 +76,7 @@ export function HomeSections() {
             type="button"
             aria-pressed={active === item.id}
             onClick={() => choose(item.id)}
-            className="relative rounded-full px-4 py-1.5 text-sm text-ink"
+            className="relative shrink-0 rounded-full px-3 py-2 text-xs text-ink md:px-4 md:py-1.5 md:text-sm"
           >
             {item.label}
           </button>

@@ -63,7 +63,7 @@ export default function Product() {
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-copper">{product.edition ? `${product.edition} edition` : "Harish Collection"}</p>
-          <h1 className="mt-3 font-serif text-5xl">{label}</h1>
+          <h1 className="mt-3 font-serif text-4xl sm:text-5xl">{label}</h1>
           {soldOut ? <p className="mt-3 text-muted">This item is sold out.</p> : null}
           <p className="mt-4 text-lg text-muted">{product.summary}</p>
           {product.edition ? (

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TransitionEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import type { CatalogProduct, Tone } from "../../data/types.ts"
+import { useNarrowViewport } from "../../hooks/useMediaQuery.ts"
 import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
 import { useCart } from "./cart-context.tsx"
 import { interestLabel, isEnquiryOccasion } from "../../lib/enquiry.ts"
@@ -62,6 +63,7 @@ export function CatalogBoard({
   onClearFilters?: () => void
 }) {
   const reduced = useReducedMotion()
+  const narrow = useNarrowViewport()
   const [panel, setPanel] = useState<Panel>(closedPanel())
   const [grown, setGrown] = useState(true)
   const [glide, setGlide] = useState(false)
@@ -207,6 +209,10 @@ export function CatalogBoard({
   const [frameHeight, setFrameHeight] = useState<number | null>(null)
 
   useLayoutEffect(() => {
+    if (narrow) {
+      setFrameHeight(null)
+      return
+    }
     const track = trackRef.current
     const page = track?.querySelector<HTMLElement>(`[data-category="${category}"]`)
     if (!page) return
@@ -215,7 +221,7 @@ export function CatalogBoard({
     const observer = new ResizeObserver(apply)
     observer.observe(page)
     return () => observer.disconnect()
-  }, [category, buyerProducts, cols])
+  }, [category, buyerProducts, cols, narrow])
 
   const pageProps = {
     products: buyerProducts,
@@ -231,11 +237,13 @@ export function CatalogBoard({
     onBuy: buy,
     onHeightEnd,
     onSlideEnd,
+    narrow,
+    stripClip: narrow ? 480 : 220,
   }
 
   return (
     <div>
-      <div className="relative z-40 flex justify-center px-5 pt-8 md:px-8">
+      <div className="sticky top-16 z-30 flex justify-center px-3 py-2 md:px-5 md:pt-8 md:pb-3">
         <ShopFilterMenu
           toolbar={<CategoryRail active={category} onSelect={select} />}
           filters={shopFilters}
@@ -244,7 +252,7 @@ export function CatalogBoard({
         />
       </div>
       {filtersHideAll ? (
-        <p className="mx-auto max-w-6xl px-5 pb-2 pt-2 text-center text-muted">
+        <p className="scroll-mt-below-header mx-auto max-w-6xl px-5 pb-2 pt-2 text-center text-muted">
           No gifts match these filters.{" "}
           {onClearFilters ? (
             <button type="button" className="underline underline-offset-4" onClick={onClearFilters}>
@@ -253,21 +261,27 @@ export function CatalogBoard({
           ) : null}
         </p>
       ) : null}
-      <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
-        <div
-          ref={trackRef}
-          className="flex items-start"
-          style={{
-            width: `${pageCount * 100}%`,
-            transform: `translateX(-${index * (100 / pageCount)}%)`,
-            transition: glide && !reduced ? `transform ${pageMs}ms ${ease}` : "none",
-          }}
-        >
-          {shopGroups.map((group) => (
-            <CatalogPage key={group.id} {...pageProps} categoryId={group.id} panel={panel} width={`${100 / pageCount}%`} live={group.id === category} />
-          ))}
+      {narrow ? (
+        <div className="-mt-8">
+          <CatalogPage {...pageProps} categoryId={category} panel={panel} width="100%" live />
         </div>
-      </div>
+      ) : (
+        <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
+          <div
+            ref={trackRef}
+            className="flex items-start"
+            style={{
+              width: `${pageCount * 100}%`,
+              transform: `translateX(-${index * (100 / pageCount)}%)`,
+              transition: glide && !reduced ? `transform ${pageMs}ms ${ease}` : "none",
+            }}
+          >
+            {shopGroups.map((group) => (
+              <CatalogPage key={group.id} {...pageProps} categoryId={group.id} panel={panel} width={`${100 / pageCount}%`} live={group.id === category} />
+            ))}
+          </div>
+        </div>
+      )}
       {enquiry ? (
         <EnquiryDialog
           product={enquiry}
@@ -296,8 +310,8 @@ function CategoryRail({ active, onSelect }: { active: string; onSelect: (id: str
   useEffect(() => setGlide(true), [])
 
   return (
-    <div className="flex justify-center">
-      <div className="relative flex gap-1 rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl">
+    <div className="max-w-[min(100%,calc(100vw-6.5rem))] overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative mx-auto flex w-max min-w-0 gap-1 rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl">
         <span
           aria-hidden="true"
           className="absolute bottom-1 top-1 rounded-full bg-bg/70 backdrop-blur-xl"
@@ -347,6 +361,7 @@ function CatalogPage({
   onBuy,
   onHeightEnd,
   onSlideEnd,
+  stripClip,
 }: {
   products: CatalogProduct[]
   categoryId: string
@@ -365,6 +380,8 @@ function CatalogPage({
   onBuy: (product: CatalogProduct) => void
   onHeightEnd: (event: TransitionEvent<HTMLDivElement>) => void
   onSlideEnd: (event: TransitionEvent<HTMLDivElement>) => void
+  stripClip: number
+  narrow?: boolean
 }) {
   const group = shopGroups.find((item) => item.id === categoryId)
   const list = products.filter((product) => productInShopGroup(product, categoryId))
@@ -378,7 +395,7 @@ function CatalogPage({
             background: `linear-gradient(to bottom, ${wash(lead.tone)} 0px, ${wash(lead.tone)} 240px, var(--bg) 680px)`,
           }}
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-28 md:grid-cols-[minmax(180px,42%)_minmax(0,1fr)] md:px-8">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-20 md:grid-cols-[minmax(180px,42%)_minmax(0,1fr)] md:px-8 md:pt-28">
             <div>
               <ProductImage product={lead} className="aspect-[4/3] rounded-lg" />
               <p className="mt-2 text-sm text-muted">{interestLabel(lead)}</p>
@@ -395,7 +412,7 @@ function CatalogPage({
               const openHere = panel.openId !== "" && panel.rowKey === key
               const current = list.find((item) => item.id === panel.openId)
               const leaving = list.find((item) => item.id === panel.leavingId) ?? null
-              const clip = !openHere || panel.mode === "shut" || (panel.mode === "rise" && !grown) ? 0 : 220
+              const clip = !openHere || panel.mode === "shut" || (panel.mode === "rise" && !grown) ? 0 : stripClip
               const ms = panel.mode === "shut" ? closeMs : openMs
               return (
                 <div key={key}>
@@ -574,9 +591,9 @@ function StripFace({
   }
 
   return (
-    <div className="grid h-[200px] grid-cols-[minmax(140px,220px)_minmax(0,1fr)_minmax(150px,220px)] overflow-hidden rounded-lg bg-band">
-      <div className={`relative h-full min-w-0 overflow-hidden ${soldOut ? "grayscale-[0.35]" : ""}`}>
-        <ProductImage product={product} className="h-full w-full rounded-none" />
+    <div className="grid h-auto grid-cols-1 gap-0 overflow-hidden rounded-lg bg-band max-md:pb-4 md:h-[200px] md:grid-cols-[minmax(140px,220px)_minmax(0,1fr)_minmax(150px,220px)]">
+      <div className={`relative min-h-[10rem] min-w-0 overflow-hidden md:h-full ${soldOut ? "grayscale-[0.35]" : ""}`}>
+        <ProductImage product={product} className="h-full min-h-[10rem] w-full rounded-none md:min-h-0" />
         {soldOut ? <SoldOutBadge className="absolute left-3 top-3 z-10" /> : null}
         {count > 1 ? (
           <>

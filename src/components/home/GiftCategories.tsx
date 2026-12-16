@@ -7,7 +7,7 @@ export function GiftCategories() {
     <section id="gifts" className="scroll-mt-below-header bg-band px-5 py-20">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs uppercase tracking-[0.22em] text-copper">Find their kind of wonderful</p>
-        <h2 className="mt-3 font-serif text-5xl text-ink md:text-6xl">Gifts worth giving.</h2>
+        <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl md:text-6xl">Gifts worth giving.</h2>
         <div className="mt-10">
           {giftBands.map((band) => (
             <Link key={band.n} to={band.href} className="group grid gap-6 border-t border-ink/10 py-8 md:grid-cols-[6rem_1fr_1.1fr]">

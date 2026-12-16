@@ -40,27 +40,36 @@ export function Lightbox({
   }, [index, items.length, onIndex])
 
   return (
-    <dialog ref={ref} className="bg-transparent text-bg" onClose={onClose} aria-label={item?.title ?? "Artwork"}>
+    <dialog
+      ref={ref}
+      className="m-0 max-h-[100dvh] w-full max-w-[100vw] border-0 bg-transparent p-0 text-bg backdrop:bg-ink/70"
+      onClose={onClose}
+      aria-label={item?.title ?? "Artwork"}
+    >
       {item ? (
-        <div className="grid gap-4 bg-emerald-900 p-4 md:p-8">
-          <div className={`overflow-auto ${zoom ? "max-h-[70svh]" : ""}`}>
+        <div className="grid max-h-[100dvh] gap-4 overflow-auto bg-emerald-900 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] md:p-8">
+          <div className={`overflow-auto ${zoom ? "max-h-[min(70svh,70dvh)]" : ""}`}>
             <Placeholder key={item.id} slot={item.slot} label={item.title} alt={item.alt} tone={item.tone} className={`fade-enter ease-move aspect-[16/9] rounded-none ${zoom ? "scale-125" : ""}`} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-serif text-3xl">{item.title}</h2>
-            <div className="flex flex-wrap gap-3 text-sm">
-              <button type="button" onClick={() => setZoom((value) => !value)}>
+            <div className="flex flex-wrap gap-2 text-sm md:gap-3">
+              <button type="button" className="min-h-11 rounded-lg px-4 py-2.5 underline-offset-4 hover:underline" onClick={() => setZoom((value) => !value)}>
                 {zoom ? "Fit" : "Zoom"}
               </button>
-              <button type="button" onClick={() => onIndex((index! - 1 + items.length) % items.length)}>
+              <button type="button" className="min-h-11 rounded-lg px-4 py-2.5 underline-offset-4 hover:underline" onClick={() => onIndex((index! - 1 + items.length) % items.length)}>
                 Previous
               </button>
-              <button type="button" onClick={() => onIndex((index! + 1) % items.length)}>
+              <button type="button" className="min-h-11 rounded-lg px-4 py-2.5 underline-offset-4 hover:underline" onClick={() => onIndex((index! + 1) % items.length)}>
                 Next
               </button>
-              <Link to={`/contact?interest=${encodeURIComponent(item.title)}`}>Enquire</Link>
-              <Link to="/shop">Buy</Link>
-              <button type="button" onClick={onClose}>
+              <Link className="inline-flex min-h-11 items-center rounded-lg px-4 py-2.5 underline-offset-4 hover:underline" to={`/contact?interest=${encodeURIComponent(item.title)}`}>
+                Enquire
+              </Link>
+              <Link className="inline-flex min-h-11 items-center rounded-lg px-4 py-2.5 underline-offset-4 hover:underline" to="/shop">
+                Buy
+              </Link>
+              <button type="button" className="min-h-11 rounded-lg bg-bg/15 px-4 py-2.5 font-medium" onClick={onClose}>
                 Close
               </button>
             </div>

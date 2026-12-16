@@ -77,10 +77,10 @@ export function ShopFilterMenu({
   }
 
   return (
-    <div ref={rootRef} className="shop-filter-cluster relative z-40 inline-flex max-w-full flex-col items-end">
+    <div ref={rootRef} className="shop-filter-cluster relative inline-flex max-w-full flex-col items-end">
       {open ? (
         <div
-          className="fixed inset-0 z-30 bg-ink/15 md:hidden"
+          className="fixed inset-0 z-20 bg-ink/15 md:hidden"
           aria-hidden
           onClick={() => close()}
         />

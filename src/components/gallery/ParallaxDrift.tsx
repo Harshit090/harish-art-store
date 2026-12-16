@@ -3,7 +3,8 @@ import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import type { GalleryItem } from "../../data/types.ts"
-import { useReducedMotion } from "../../hooks/useReducedMotion.ts"
+import { useSimpleScrollLayout } from "../../hooks/useSimpleScrollLayout.ts"
+import { useBrowsePanelLive } from "../layout/browse-panel.tsx"
 import { Placeholder } from "../ui/Placeholder.tsx"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,11 +20,12 @@ export function ParallaxDrift({
   variant?: "default" | "loose"
   onSelect?: (id: string) => void
 }) {
-  const reduced = useReducedMotion()
+  const simple = useSimpleScrollLayout()
+  const live = useBrowsePanelLive()
   const root = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
-    if (reduced) return
+    if (simple || !live) return
     const el = root.current
     if (!el) return
     const ctx = gsap.context(() => {
@@ -36,7 +38,7 @@ export function ParallaxDrift({
       })
     }, el)
     return () => ctx.revert()
-  }, [reduced, items, speed])
+  }, [simple, live, items, speed])
 
   return (
     <div ref={root} className={`mx-auto grid w-full max-w-6xl px-5 md:grid-cols-2 ${variant === "loose" ? "gap-16" : "gap-8"}`}>

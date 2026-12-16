@@ -17,7 +17,7 @@ export function ContactInfo() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
       <p className="text-xs uppercase tracking-[0.22em] text-copper">Visit or contact us</p>
-      <h2 className="mt-3 font-serif text-5xl text-ink md:text-6xl">Find Harish Collection.</h2>
+      <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl md:text-6xl">Find Harish Collection.</h2>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         <article className="rounded-card bg-band p-6">
           <h3 className="font-serif text-2xl">Address</h3>

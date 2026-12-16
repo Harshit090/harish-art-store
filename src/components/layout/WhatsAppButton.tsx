@@ -7,7 +7,7 @@ export function WhatsAppButton() {
   return (
     <a
       href={whatsappHref("Hello Harish Collection,")}
-      className="fixed bottom-6 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-emerald-700 text-bg shadow-lg hover:bg-emerald-500"
+      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-30 grid h-14 w-14 place-items-center rounded-full bg-emerald-700 text-bg shadow-lg hover:bg-emerald-500"
       aria-label="Chat on WhatsApp"
     >
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor">

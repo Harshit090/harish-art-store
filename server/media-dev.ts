@@ -55,7 +55,7 @@ function loadCatalog(): { updatedAt: number; products: CatalogProduct[] } {
   try {
     const data = JSON.parse(readFileSync(catalogPath, "utf8")) as { updatedAt?: number; products?: unknown[] }
     const parsed = parseCatalog(data)
-    if ("error" in parsed) return { updatedAt: 0, products: [] }
+    if ("error" in parsed) return { updatedAt: 0, products: seedNotebook() }
     const manifest = loadProductManifest()
     return {
       updatedAt: data.updatedAt ?? 0,
@@ -66,7 +66,7 @@ function loadCatalog(): { updatedAt: number; products: CatalogProduct[] } {
       }),
     }
   } catch {
-    return { updatedAt: 0, products: [] }
+    return { updatedAt: 0, products: seedNotebook() }
   }
 }
 

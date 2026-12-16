@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async"
 import { site } from "../../data/site.ts"
+import { useBrowsePanelLive } from "../layout/browse-panel.tsx"
 
 export function Seo({
   title,
@@ -12,6 +13,9 @@ export function Seo({
   path: string
   jsonLd?: unknown
 }) {
+  const live = useBrowsePanelLive()
+  if (!live) return null
+
   const full = path === "/" ? title : `${title} · ${site.collection}`
   const url = `${site.url}${path}`
   return (

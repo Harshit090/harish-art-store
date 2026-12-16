@@ -29,7 +29,7 @@ export default function Gallery() {
       <PageHeader eyebrow="The studio" title="Gallery" body="Tap a picture to open it. Photographs are set from Studio images." />
       <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-5 pb-10">
         {categories.map((item) => (
-          <button key={item} type="button" aria-pressed={category === item} className={`rounded-lg px-4 py-2 ${category === item ? "bg-emerald-700 text-bg" : "bg-band"}`} onClick={() => setCategory(item)}>
+          <button key={item} type="button" aria-pressed={category === item} className={`min-h-11 rounded-lg px-4 py-2.5 ${category === item ? "bg-emerald-700 text-bg" : "bg-band"}`} onClick={() => setCategory(item)}>
             {item}
           </button>
         ))}
