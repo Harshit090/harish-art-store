@@ -42,7 +42,7 @@ Without these, the shop and admin saves will not work in production.
 | Name | What it’s for |
 |------|----------------|
 | `ADMIN_PASSWORD` | Studio login at `/admin` |
-| `LEAD_EMAIL` | Where contact enquiries go |
+| `LEAD_EMAIL` | Owner inbox for contact enquiries and admin password-reset emails |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Online payments (when ready) |
 | `RAZORPAY_WEBHOOK_SECRET` | Razorpay webhook (when ready) |
 | `RESEND_API_KEY` / `LEAD_FROM` | Email for leads / password reset (optional) |

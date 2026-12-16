@@ -4,7 +4,7 @@ compatibility_date = "2026-05-01"
 pages_build_output_dir = "dist"
 
 [vars]
-LEAD_EMAIL = "Hr.kumar231996@gmail.com"
+LEAD_EMAIL = "harshitchoudhary090@gmail.com"
 
 # Live image edits. Create the namespace and bucket in Cloudflare, then replace these ids.
 [[kv_namespaces]]
