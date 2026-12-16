@@ -18,15 +18,8 @@ dist-ssr
 .media
 .wrangler
 
-# Local audit output. Not part of the site or the Cloudflare upload (dist only).
+# Local audit output (not deployed; dist only ships to Cloudflare).
 audit/
-AUDIT_REPORT.md
-
-# Screenshot baselines stay on this machine. The JSON contracts in tracking/baseline are committed.
-tracking/baseline/screenshots/
-tracking/mobile-before-after/
-tracking/lh-*.json
-tracking/*-verify.json
 
 # Editor directories and files
 .vscode/*

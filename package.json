@@ -11,13 +11,7 @@
     "preview:prod": "vite build --bypass-lock && vite preview --bypass-lock --host 127.0.0.1 --port 4173",
     "preview:full": "tsc -b && tsc -p tsconfig.functions.json && vite build --bypass-lock && vite preview --bypass-lock --host 127.0.0.1 --port 4173",
     "test": "node --test src/lib/validation.test.js src/lib/lead.test.js src/lib/media.test.js src/lib/catalog.test.js src/lib/catalog-kv.test.js src/lib/catalog-filters.test.js src/lib/catalog-motion.test.js functions/lib/sign.test.js functions/lib/order.test.js functions/lib/admin.test.js",
-    "pages": "wrangler pages dev dist",
-    "track:render": "node scripts/tracking/render.mjs",
-    "track:check": "node scripts/tracking/check.mjs",
-    "track:baseline": "node scripts/tracking/baseline.mjs",
-    "verify:desktop": "node scripts/tracking/verify-desktop.mjs",
-    "verify:mobile": "node scripts/tracking/verify-mobile.mjs",
-    "verify:all": "node scripts/tracking/verify-all.mjs"
+    "pages": "wrangler pages dev dist"
   },
   "dependencies": {
     "gsap": "^3.15.1",
