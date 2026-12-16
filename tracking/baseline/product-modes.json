@@ -1,0 +1,322 @@
+{
+  "count": 39,
+  "products": {
+    "detailed-photo-frames": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding",
+        "birthday",
+        "festival"
+      ]
+    },
+    "customized-frames": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding"
+      ]
+    },
+    "wall-art": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding",
+        "birthday"
+      ]
+    },
+    "perfumes": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding"
+      ]
+    },
+    "customized-pillow": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding"
+      ]
+    },
+    "acrylic-customized-photo-frame": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding"
+      ]
+    },
+    "customized-mug": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding",
+        "birthday"
+      ]
+    },
+    "acrylic-customized-photo": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "wedding"
+      ]
+    },
+    "gift-items": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "birthday"
+      ]
+    },
+    "customized-mouse-pad": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "birthday"
+      ]
+    },
+    "painted-t-shirts": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "birthday"
+      ]
+    },
+    "customized-bottles": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "birthday",
+        "festival"
+      ]
+    },
+    "customized-acrylic-frames": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "birthday"
+      ]
+    },
+    "customized-gift-box": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "luxury-gift-hampers": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "customized-acrylic-frame": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "customized-clock": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "customized-item": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "light-photo-frame": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "customized-pen": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "key-chains": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "calendar": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "diary": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "festival"
+      ]
+    },
+    "marvel-printed-t-shirts": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-hoodie": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-keychain": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-mouse-pad": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-wallpaper": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-water-bottle": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-mug": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "marvel-frame": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-t-shirts": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-hoodie": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-keychain": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-mouse-pad": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-wallpaper": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-water-bottle": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-mug": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    },
+    "dc-frame": {
+      "purchaseMode": "whatsapp",
+      "hasPrice": false,
+      "published": true,
+      "occasions": [
+        "special"
+      ]
+    }
+  }
+}

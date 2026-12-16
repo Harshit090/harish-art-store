@@ -1,0 +1,15 @@
+---
+description: Change control for Harish Art Store. Applies to every task.
+alwaysApply: true
+---
+Before changing any file:
+1. Read tracking/registry.json and find the registry items (places and transactions) that own the files you will touch.
+2. If an item is LOCKED, you may change it only if the user's message explicitly asks for a change to that place or transaction, and includes a request id (REQ-xxx). If the request id is missing, or the request does not clearly cover that item, STOP and ask the user. Do not "improve" locked items on your own.
+3. If a change to one place could affect another (shared component, shared style, shared data), list every affected registry item and ask before proceeding.
+4. Never change a transaction (checkout, lead API, WhatsApp link, cart, admin endpoints, purchaseMode, prices) as a side effect of a layout, style, or copy task.
+5. Make the change as small as possible. Scope viewport-specific changes to that viewport (max-md: or matchMedia). Do not edit base styles to fix one breakpoint.
+After the change:
+6. Run `npm run verify:all`. If desktop or transaction checks fail, revert the change and report.
+7. Append an entry to tracking/CHANGE_LOG.md (template below), update the affected items in tracking/registry.json (new sha256, lastChange, requestedBy), and run `npm run track:render`.
+8. Never delete a registry item. Mark it REMOVED with the request id that removed it.
+9. If asked to apply a transaction to a place, first compare it with what the registry says that place used before. If it differs from the previous one, say so and ask the user to confirm that they want it changed.
