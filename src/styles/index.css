@@ -60,6 +60,7 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* Add inset on top of Tailwind pb-* via pb-[calc(...+env(safe-area-inset-bottom))]; alone it replaces padding-bottom. */
 .site-safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
