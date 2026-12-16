@@ -3,7 +3,6 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { join } from "node:path"
 import { activePassword, beginReset, finishReset, isAdmin, loadAuth, passwordMatches, sessionCookie, sessionToken, writeAuth } from "../functions/lib/admin.js"
 import { notify } from "../functions/lib/notify.ts"
-import { ownerEmail } from "../functions/lib/owner.js"
 import { rateLimited } from "../functions/lib/rate-limit.ts"
 import { products as seedProducts } from "../src/data/products.ts"
 import type { CatalogProduct } from "../src/data/types.ts"
@@ -225,16 +224,20 @@ export async function handleMedia(req: IncomingMessage, res: ServerResponse) {
     await writeAuth(authStore, next.auth)
     const link = `http://localhost:5173/admin?reset=${next.token}`
     const key = devVar("RESEND_API_KEY")
+    const leadEmail = devVar("LEAD_EMAIL")
     if (!key) {
       console.info(`Password link (email not configured): ${link}`)
       send(res, 200, { ok: true, mailed: false })
       return true
     }
+    if (!leadEmail) {
+      send(res, 503, { error: "Owner email isn't set up yet." })
+      return true
+    }
     const sent = await notify(
-      { RESEND_API_KEY: key, LEAD_FROM: devVar("LEAD_FROM") },
+      { RESEND_API_KEY: key, LEAD_EMAIL: leadEmail, LEAD_FROM: devVar("LEAD_FROM") },
       "Change the studio password",
       `Use this link within one hour to choose a new password:\n${link}\n\nIf you didn't ask for this, ignore it.`,
-      ownerEmail,
     )
     if (!sent.delivered) {
       send(res, 502, { error: "Could not send the email." })
