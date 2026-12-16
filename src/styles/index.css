@@ -254,6 +254,23 @@ dialog::backdrop {
     filter var(--shop-morph-fade-dur) var(--shop-morph-ease) 60ms;
 }
 
+@media (max-width: 767px) {
+  .animate-step {
+    animation: mobile-step 280ms var(--ease);
+  }
+}
+
+@keyframes mobile-step {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   a,
   button {

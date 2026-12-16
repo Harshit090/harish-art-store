@@ -18,5 +18,5 @@ export function useMediaQuery(query: string) {
 }
 
 export function useNarrowViewport() {
-  return useMediaQuery("(max-width: 767px)")
+  return useMediaQuery("(max-width: 767px), ((orientation: landscape) and (max-height: 500px))")
 }

@@ -38,10 +38,16 @@ export function Placeholder({
   const innerFrame = editable ? "rounded-none" : frame
   let inner: ReactNode
   if (url) {
+    const eager = slot === "hero"
     inner = (
       <img
         src={url}
         alt={alt ?? label}
+        width={1200}
+        height={1500}
+        sizes={eager ? "100vw" : "(max-width: 767px) 100vw, 50vw"}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
         className={`h-full w-full object-cover ${innerFrame}`}
         onLoad={scheduleScrollTriggerRefresh}
         onError={scheduleScrollTriggerRefresh}

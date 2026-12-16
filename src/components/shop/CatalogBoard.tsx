@@ -243,14 +243,6 @@ export function CatalogBoard({
 
   return (
     <div>
-      <div className="sticky top-16 z-30 flex justify-center px-3 py-2 md:px-5 md:pt-8 md:pb-3">
-        <ShopFilterMenu
-          toolbar={<CategoryRail active={category} onSelect={select} />}
-          filters={shopFilters}
-          onChange={onShopFiltersChange}
-          onClear={onClearFilters}
-        />
-      </div>
       {filtersHideAll ? (
         <p className="scroll-mt-below-header mx-auto max-w-6xl px-5 pb-2 pt-2 text-center text-muted">
           No gifts match these filters.{" "}
@@ -261,27 +253,37 @@ export function CatalogBoard({
           ) : null}
         </p>
       ) : null}
-      {narrow ? (
-        <div className="-mt-8">
-          <CatalogPage {...pageProps} categoryId={category} panel={panel} width="100%" live />
+      <div className="grid">
+        <div className="col-start-1 row-start-1 min-w-0">
+          {narrow ? (
+            <CatalogPage {...pageProps} categoryId={category} panel={panel} width="100%" live />
+          ) : (
+            <div className="overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
+              <div
+                ref={trackRef}
+                className="flex items-start"
+                style={{
+                  width: `${pageCount * 100}%`,
+                  transform: `translateX(-${index * (100 / pageCount)}%)`,
+                  transition: glide && !reduced ? `transform ${pageMs}ms ${ease}` : "none",
+                }}
+              >
+                {shopGroups.map((group) => (
+                  <CatalogPage key={group.id} {...pageProps} categoryId={group.id} panel={panel} width={`${100 / pageCount}%`} live={group.id === category} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="-mt-20 overflow-hidden" style={frameHeight != null ? { height: frameHeight } : undefined}>
-          <div
-            ref={trackRef}
-            className="flex items-start"
-            style={{
-              width: `${pageCount * 100}%`,
-              transform: `translateX(-${index * (100 / pageCount)}%)`,
-              transition: glide && !reduced ? `transform ${pageMs}ms ${ease}` : "none",
-            }}
-          >
-            {shopGroups.map((group) => (
-              <CatalogPage key={group.id} {...pageProps} categoryId={group.id} panel={panel} width={`${100 / pageCount}%`} live={group.id === category} />
-            ))}
-          </div>
+        <div className="site-sticky-below-header z-30 col-start-1 row-start-1 flex justify-center self-start px-2 py-1.5 md:px-5 md:py-2">
+          <ShopFilterMenu
+            toolbar={<CategoryRail active={category} onSelect={select} />}
+            filters={shopFilters}
+            onChange={onShopFiltersChange}
+            onClear={onClearFilters}
+          />
         </div>
-      )}
+      </div>
       {enquiry ? (
         <EnquiryDialog
           product={enquiry}
@@ -310,11 +312,11 @@ function CategoryRail({ active, onSelect }: { active: string; onSelect: (id: str
   useEffect(() => setGlide(true), [])
 
   return (
-    <div className="max-w-[min(100%,calc(100vw-6.5rem))] overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <div className="relative mx-auto flex w-max min-w-0 gap-1 rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl">
+    <div className="min-w-0 max-md:flex-1 max-md:overflow-visible md:max-w-[min(100%,calc(100vw-6.5rem))] md:overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative mx-auto flex h-10 w-full min-w-0 items-center justify-between gap-0.5 rounded-full border border-bg/70 bg-bg/30 p-1 backdrop-blur-xl max-md:gap-0 max-md:px-1 md:w-max md:justify-start md:gap-1">
         <span
           aria-hidden="true"
-          className="absolute bottom-1 top-1 rounded-full bg-bg/70 backdrop-blur-xl"
+          className="absolute bottom-1 top-1 rounded-full bg-bg/70 backdrop-blur-xl max-md:bottom-0.5 max-md:top-0.5"
           style={{
             width: bubble.w,
             transform: `translateX(${bubble.x}px)`,
@@ -332,7 +334,7 @@ function CategoryRail({ active, onSelect }: { active: string; onSelect: (id: str
               type="button"
               aria-pressed={on}
               onClick={() => onSelect(item.id)}
-              className="relative rounded-full px-4 py-1.5 text-sm text-ink"
+              className="relative flex h-full min-h-0 shrink-0 items-center justify-center rounded-full px-1.5 text-xs leading-none text-ink max-md:flex-1 max-md:px-1 max-md:text-center md:px-4 md:py-1.5 md:text-sm"
             >
               {item.label}
             </button>
@@ -395,7 +397,7 @@ function CatalogPage({
             background: `linear-gradient(to bottom, ${wash(lead.tone)} 0px, ${wash(lead.tone)} 240px, var(--bg) 680px)`,
           }}
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-20 md:grid-cols-[minmax(180px,42%)_minmax(0,1fr)] md:px-8 md:pt-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-[4.75rem] md:grid-cols-[minmax(180px,42%)_minmax(0,1fr)] md:px-8 md:pt-[5.25rem]">
             <div>
               <ProductImage product={lead} className="aspect-[4/3] rounded-lg" />
               <p className="mt-2 text-sm text-muted">{interestLabel(lead)}</p>

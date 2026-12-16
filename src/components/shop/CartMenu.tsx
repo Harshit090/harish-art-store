@@ -137,7 +137,7 @@ export function CartMenu() {
           />
           <div
             id={panelId}
-            className="page-enter absolute right-0 top-[calc(100%+0.5rem)] z-50 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-card border border-ink/10 bg-bg shadow-[0_16px_48px_rgb(var(--ink-rgb)/0.14)] md:w-[28rem]"
+            className="page-enter fixed left-4 right-4 top-[calc(env(safe-area-inset-top,0px)+4.25rem)] z-50 flex max-h-[min(85dvh,calc(100dvh-env(safe-area-inset-top)-5rem))] w-auto flex-col overflow-hidden rounded-card border border-ink/10 bg-bg shadow-[0_16px_48px_rgb(var(--ink-rgb)/0.14)] md:absolute md:left-auto md:right-0 md:top-[calc(100%+0.5rem)] md:max-h-none md:w-[28rem]"
             role="dialog"
             aria-label="Your cart"
           >

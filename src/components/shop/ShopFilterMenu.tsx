@@ -77,7 +77,7 @@ export function ShopFilterMenu({
   }
 
   return (
-    <div ref={rootRef} className="shop-filter-cluster relative inline-flex max-w-full flex-col items-end">
+    <div ref={rootRef} className="shop-filter-cluster relative inline-flex w-full max-w-full flex-col items-end max-md:max-w-6xl md:w-auto">
       {open ? (
         <div
           className="fixed inset-0 z-20 bg-ink/15 md:hidden"
@@ -85,7 +85,7 @@ export function ShopFilterMenu({
           onClick={() => close()}
         />
       ) : null}
-      <div className="relative z-50 flex max-w-full items-center gap-2 max-md:rounded-full max-md:bg-bg max-md:px-1 max-md:py-1">
+      <div className="relative z-50 flex w-full min-w-0 max-w-full items-center gap-1 max-md:px-0.5 md:gap-2">
         {toolbar}
         <button
           ref={triggerRef}

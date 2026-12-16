@@ -231,7 +231,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
               ))}
             </div>
             <div className="mt-6 flex gap-3">
-              <button type="button" onClick={() => setStep(1)}>
+              <button type="button" className="max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center" onClick={() => setStep(1)}>
                 Back
               </button>
               <button type="button" className={`px-6 py-3 ${button}`} onClick={() => setStep(3)}>
@@ -277,7 +277,7 @@ export function ContactFlow({ preset, onDone, tone = "plain" }: { preset?: Prese
               </p>
             ) : null}
             <div className="mt-6 flex gap-3">
-              <button type="button" onClick={() => setStep(2)}>
+              <button type="button" className="max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center" onClick={() => setStep(2)}>
                 Back
               </button>
               <button type="submit" className={`px-6 py-3 ${button}`} disabled={busy}>

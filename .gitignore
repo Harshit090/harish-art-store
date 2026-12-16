@@ -18,6 +18,9 @@ dist-ssr
 .media
 .wrangler
 
+# Local audit output (not deployed; dist only ships to Cloudflare).
+audit/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
