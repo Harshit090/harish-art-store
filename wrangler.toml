@@ -4,12 +4,13 @@ compatibility_date = "2026-05-01"
 pages_build_output_dir = "dist"
 
 [vars]
-LEAD_EMAIL = "harshitchoudhary090@gmail.com"
+LEAD_EMAIL = "hr.kumar231996@gmail.com"
 
 # Live image edits. Create the namespace and bucket in Cloudflare, then replace these ids.
 [[kv_namespaces]]
 binding = "MEDIA"
 id = "e97a40dfe7ca44319dd232c869f3cb3b"
 
-# Lite deploy: no R2 until you enable it in Cloudflare. When ready, create bucket
-# harish-images and add [[r2_buckets]] binding = "IMAGES" plus a Pages binding.
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "harish-art-images"
